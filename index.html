@@ -983,6 +983,19 @@ async function feePic(g,due,txt,phone){
  pv.hidden=false;$('pv_c').onclick=()=>{pv.hidden=true};
 }
 
+const PICURL={};
+async function remUpload(g,due){
+ const mem=g.m.filter(x=>(due[x.id]||0)>0).map(x=>({...x,due:due[x.id]})),sig=g.k+':'+mem.map(x=>x.id+':'+x.due).join(',');
+ if(PICURL[sig])return PICURL[sig];
+ const blob=await feeBlob(mem,g.due),path='reminders/'+today()+'-'+(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):Math.random().toString(36).slice(2)+Date.now().toString(36))+'.png';
+ const {error}=await sb.storage.from('photos').upload(path,blob,{contentType:'image/png',upsert:false});if(error)throw error;
+ return PICURL[sig]=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+}
+function waLinkOverlay(link){
+ let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
+ pv.innerHTML=`<div style="max-width:420px;margin:40px auto;padding:20px;text-align:center;font:16px sans-serif"><p>Pic ka link taiyaar hai. Neeche dabakar parent ka WhatsApp chat kholein.</p><p><a class="btn wabtn" target="_blank" rel="noopener" href="${link}" style="display:inline-block">💬 WhatsApp kholein</a></p><p><button id="pv_c">Band karein</button></p></div>`;
+ pv.hidden=false;$('pv_c').onclick=()=>{pv.hidden=true};
+}
 /* ---------- Birthdays (upcoming) ---------- */
 async function bdayTab(){
  const m=$('pmain');m.innerHTML='<p class="mut">Loading...</p>';
@@ -1209,7 +1222,7 @@ async function feesTab(){
   const L=all.filter(g=>(sh==='all'||g.due>0)&&(cl==='ALL'||g.m.some(x=>x.class===cl))&&(!q||g.m.some(x=>String(x.name).toLowerCase().includes(q)))).sort((a,b)=>b.due-a.due);
   const tot=L.reduce((a,g)=>a+g.due,0),nb=L.filter(g=>g.due>0).length;
   $('fsum').innerHTML=`<div class="rg"><div class="rc"><small>Kul baki</small><b style="color:var(--red)">${money(tot)}</b></div><div class="rc"><small>Baki wale parivar/bachhe</small><b>${nb}</b></div></div>`;
-  $('fl2').innerHTML=L.length?`<table><tr><th>Bachhe aur baki fees</th><th>Reminder</th></tr>${L.map(g=>{const sh2=g.m.filter(x=>sh==='all'||(due[x.id]||0)>0);return `<tr><td>${sh2.map(x=>`<a data-p="${x.id}" style="cursor:pointer;color:var(--gold);font-weight:700">${esc(x.name)}</a> <small class="mut">${esc(cn(x.class))}</small>${x.status!=='active'?` <span class="pill">${x.status==='left'?'Left':'Pass out'}</span>`:''} · ${money(Math.max(due[x.id]||0,0))}`).join('<br>')}${g.m.length>1?`<br><b>👨‍👩‍👧 Kul: ${money(g.due)}</b>`:''}${lvl('student')==='edit'?`<br><button class="g" data-pay="${g.k}">💵 Fee jama</button>`:''}</td><td>${g.due>0?`<button class="g wabtn" data-rem="${g.k}">📩 Reminder (Pic)</button>`+(wa(g)?` <a class="btn" target="_blank" rel="noopener" href="${wa(g)}">💬 Text</a>`:'<br><small class="mut">Phone nahi</small>')+extras(g).map(c=>`<br><a class="btn wabtn" target="_blank" rel="noopener" href="${wa(g,c.phone)}">📩 ${esc(c.label||'Other')}</a>`).join(''):'<small class="ok">Baki nahi</small>'}</td></tr>`}).join('')}</table>`:'<p class="ok">Kisi ki fees baki nahi hai 🎉</p>';
+  $('fl2').innerHTML=L.length?`<table><tr><th>Bachhe aur baki fees</th><th>Reminder</th></tr>${L.map(g=>{const sh2=g.m.filter(x=>sh==='all'||(due[x.id]||0)>0);return `<tr><td>${sh2.map(x=>`<a data-p="${x.id}" style="cursor:pointer;color:var(--gold);font-weight:700">${esc(x.name)}</a> <small class="mut">${esc(cn(x.class))}</small>${x.status!=='active'?` <span class="pill">${x.status==='left'?'Left':'Pass out'}</span>`:''} · ${money(Math.max(due[x.id]||0,0))}`).join('<br>')}${g.m.length>1?`<br><b>👨‍👩‍👧 Kul: ${money(g.due)}</b>`:''}${lvl('student')==='edit'?`<br><button class="g" data-pay="${g.k}">💵 Fee jama</button>`:''}</td><td>${g.due>0?`${g.phone?`<button class="g wabtn" data-rem="${g.k}" data-ph="${esc(g.phone)}">📩 Reminder (Pic)</button>`:'<small class="mut">Phone nahi</small>'} <button class="g" data-share="${g.k}">📤</button>`+extras(g).map(c=>`<br><button class="g wabtn" data-rem="${g.k}" data-ph="${esc(c.phone)}">📩 ${esc(c.label||'Other')} (Pic)</button>`).join(''):'<small class="ok">Baki nahi</small>'}</td></tr>`}).join('')}</table>`:'<p class="ok">Kisi ki fees baki nahi hai 🎉</p>';
  };
  $('fc').onchange=$('fs').onchange=draw;$('fq').oninput=draw;
  const payForm=key=>{
@@ -1225,10 +1238,15 @@ async function feesTab(){
   };
  };
  $('fl2').onclick=async e=>{
-  const id=e.target.dataset.p,py=e.target.dataset.pay,rb=e.target.closest('[data-rem]');
+  const id=e.target.dataset.p,py=e.target.dataset.pay,rb=e.target.closest('[data-rem]'),sb2=e.target.closest('[data-share]');
   if(id)profile('student',id);if(py)payForm(py);
-  if(rb){const g=all.find(x=>x.k===rb.dataset.rem),old=rb.textContent;rb.disabled=true;rb.textContent='⏳ Pic ban rahi hai...';
+  if(sb2){const g=all.find(x=>x.k===sb2.dataset.share),old=sb2.textContent;sb2.disabled=true;sb2.textContent='⏳';
    try{await feePic(g,due,msg(g),g.phone)}catch(er){alert('Pic nahi ban payi: '+er.message)}
+   sb2.disabled=false;sb2.textContent=old}
+  if(rb){const g=all.find(x=>x.k===rb.dataset.rem),old=rb.textContent,ph=String(rb.dataset.ph||'').replace(/\D/g,''),w=window.open('','_blank');rb.disabled=true;rb.textContent='⏳ Pic ban rahi hai...';
+   try{const url=await remUpload(g,due),link='https://wa.me/'+(ph.length===10?'91'+ph:ph)+'?text='+encodeURIComponent(msg(g)+'\n\nFee card (photo): '+url);
+    if(w&&!w.closed)w.location.href=link;else waLinkOverlay(link)}
+   catch(er){if(w)w.close();alert('Pic upload nahi ho payi: '+er.message+'. Share wala 📤 button use karein.')}
    rb.disabled=false;rb.textContent=old}
  };
  draw();
@@ -2303,6 +2321,9 @@ Pic nahi ban payi: {}|फोटो नहीं बन पाई: {}|Could not c
 Photo save karein|फोटो सेव करें|Save photo
 WhatsApp kholein|व्हाट्सऐप खोलें|Open WhatsApp
 Photo save karke WhatsApp me bhejein|फोटो सेव करके व्हाट्सऐप में भेजें|Save the photo and send it on WhatsApp
+Pic upload nahi ho payi: {}. Share wala 📤 button use karein.|फोटो अपलोड नहीं हो पाई: {}। शेयर वाला 📤 बटन इस्तेमाल करें।|Could not upload the pic: {}. Use the 📤 share button.
+{} (Pic)|{} (फोटो)|{} (Pic)
+Pic ka link taiyaar hai. Neeche dabakar parent ka WhatsApp chat kholein|फोटो का लिंक तैयार है। नीचे दबाकर अभिभावक का व्हाट्सऐप चैट खोलें|The pic link is ready. Tap below to open the parent's WhatsApp chat
 `;
 const I18=(()=>{
  const ex=new Map(),core=new Map(),tp=[],cr=x=>x.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}]+$/u,'');
