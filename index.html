@@ -184,6 +184,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);fon
 <table><tr><th data-i="cls"></th><th data-i="adm_fee"></th><th data-i="mon_fee"></th></tr><tbody id="feerows"></tbody></table>
 <p class="mut" data-s="fee_note"></p></div></section>
 <section><div class="w"><a id="wa2" class="btn wabtn" target="_blank" rel="noopener"></a></div></section></div>
+<div id="rsView" hidden><div class="w" id="rsBody" style="padding:20px 16px"></div></div>
 <div id="feView" hidden><div class="w" id="feBody" style="padding:20px 16px"></div></div>
 <div id="exView" hidden><div class="w" id="exBody" style="padding:20px 16px"></div></div>
 <div id="pubView" hidden><div class="w" id="pubBody" style="padding:20px 16px"></div></div>
@@ -195,9 +196,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);fon
 <script src="config.js"></script>
 <script src="defaults.js"></script>
 <script>
-const T={hi:{nav_home:"होम",nav_exp:"मेन्यू",nav_about:"हमारे बारे में",nav_fac:"सुविधाएँ",h1v:"कक्षा 1–8",h2v:"हिंदी + अंग्रेज़ी",hud1:"कक्षाएँ",hud2:"माध्यम",hud3:"स्थान",f_school:"कोचिंग",f_students:"छात्र व अभिभावक",f_media:"मीडिया",f_contact:"संपर्क",nav_adm:"एडमिशन",nav_fee:"शुल्क",nav_tch:"शिक्षक",nav_gal:"गैलरी",nav_not:"सूचना",nav_con:"संपर्क",apply:"अभी जुड़ें",cls:"कक्षा",adm_fee:"प्रवेश शुल्क",mon_fee:"मासिक शुल्क",addr_l:"पता",ph_l:"फोन",tm_l:"क्लास का समय",none:"अभी कुछ नहीं है।",lng:"English",nav_exd:"परीक्षा दें",nav_fck:"फीस देखें",nav_inv:"रेफर करें",inv_msg:"NextGen Learning, कोइलाबाज़ार, राजमहल में कक्षा 1–8 की कोचिंग। देखें:",h3v:"राजमहल",nav_att:"हाज़िरी",nav_mgt:"प्रबंधन",nav_exm:"परीक्षा",nav_pnl:"पैनल",stf:"स्टाफ लॉगिन",wa_t:"व्हाट्सऐप पर बात करें",wa_msg:"नमस्ते, मुझे NextGen Learning के बारे में जानकारी चाहिए।"},
-en:{nav_home:"Home",nav_exp:"Menu",nav_about:"About",nav_fac:"Facilities",h1v:"Class 1–8",h2v:"Hindi + English",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Contact",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Contact",apply:"Join now",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Address",ph_l:"Phone",tm_l:"Class timing",none:"Nothing here yet.",lng:"Hinglish",nav_exd:"Take exam",nav_fck:"Check fee",nav_inv:"Invite",inv_msg:"NextGen Learning, coaching for Class 1–8 at Koilabazar, Rajmahal. Check it out:",h3v:"Rajmahal",nav_att:"Attendance",nav_mgt:"Management",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff login",wa_t:"Chat on WhatsApp",wa_msg:"Hello, I would like to know about NextGen Learning."},
-hg:{nav_home:"Home",nav_exp:"Menu",nav_about:"Hamare Bare Me",nav_fac:"Suvidhayein",h1v:"Class 1–8",h2v:"Hindi + English",h3v:"Rajmahal",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Sampark",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Sampark",apply:"Abhi Judein",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Pata",ph_l:"Phone",tm_l:"Class ka samay",none:"Abhi kuch nahi hai.",lng:"हिन्दी",nav_exd:"Exam do",nav_fck:"Fee dekhein",nav_inv:"Invite",inv_msg:"NextGen Learning, Koilabazar, Rajmahal me Class 1–8 ki coaching. Dekhein:",nav_att:"Hazri",nav_mgt:"Prabandhan",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff Login",wa_t:"WhatsApp par baat karein",wa_msg:"Namaste, mujhe NextGen Learning ke bare me jankari chahiye."}};
+const T={hi:{nav_home:"होम",nav_exp:"मेन्यू",nav_about:"हमारे बारे में",nav_fac:"सुविधाएँ",h1v:"कक्षा 1–8",h2v:"हिंदी + अंग्रेज़ी",hud1:"कक्षाएँ",hud2:"माध्यम",hud3:"स्थान",f_school:"कोचिंग",f_students:"छात्र व अभिभावक",f_media:"मीडिया",f_contact:"संपर्क",nav_adm:"एडमिशन",nav_fee:"शुल्क",nav_tch:"शिक्षक",nav_gal:"गैलरी",nav_not:"सूचना",nav_con:"संपर्क",apply:"अभी जुड़ें",cls:"कक्षा",adm_fee:"प्रवेश शुल्क",mon_fee:"मासिक शुल्क",addr_l:"पता",ph_l:"फोन",tm_l:"क्लास का समय",none:"अभी कुछ नहीं है।",lng:"English",nav_exd:"परीक्षा दें",nav_fck:"फीस देखें",nav_rsl:"रिज़ल्ट देखें",nav_inv:"रेफर करें",inv_msg:"NextGen Learning, कोइलाबाज़ार, राजमहल में कक्षा 1–8 की कोचिंग। देखें:",h3v:"राजमहल",nav_att:"हाज़िरी",nav_mgt:"प्रबंधन",nav_exm:"परीक्षा",nav_pnl:"पैनल",stf:"स्टाफ लॉगिन",wa_t:"व्हाट्सऐप पर बात करें",wa_msg:"नमस्ते, मुझे NextGen Learning के बारे में जानकारी चाहिए।"},
+en:{nav_home:"Home",nav_exp:"Menu",nav_about:"About",nav_fac:"Facilities",h1v:"Class 1–8",h2v:"Hindi + English",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Contact",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Contact",apply:"Join now",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Address",ph_l:"Phone",tm_l:"Class timing",none:"Nothing here yet.",lng:"Hinglish",nav_exd:"Take exam",nav_fck:"Check fee",nav_rsl:"Results",nav_inv:"Invite",inv_msg:"NextGen Learning, coaching for Class 1–8 at Koilabazar, Rajmahal. Check it out:",h3v:"Rajmahal",nav_att:"Attendance",nav_mgt:"Management",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff login",wa_t:"Chat on WhatsApp",wa_msg:"Hello, I would like to know about NextGen Learning."},
+hg:{nav_home:"Home",nav_exp:"Menu",nav_about:"Hamare Bare Me",nav_fac:"Suvidhayein",h1v:"Class 1–8",h2v:"Hindi + English",h3v:"Rajmahal",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Sampark",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Sampark",apply:"Abhi Judein",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Pata",ph_l:"Phone",tm_l:"Class ka samay",none:"Abhi kuch nahi hai.",lng:"हिन्दी",nav_exd:"Exam do",nav_fck:"Fee dekhein",nav_rsl:"Result dekhein",nav_inv:"Invite",inv_msg:"NextGen Learning, Koilabazar, Rajmahal me Class 1–8 ki coaching. Dekhein:",nav_att:"Hazri",nav_mgt:"Prabandhan",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff Login",wa_t:"WhatsApp par baat karein",wa_msg:"Namaste, mujhe NextGen Learning ke bare me jankari chahiye."}};
 let L=localStorage.getItem('lang')||'hi',S={},D={},ME=null;
 const REM=()=>localStorage.getItem('remember')!=='0';
 const AS={getItem:k=>localStorage.getItem(k)??sessionStorage.getItem(k),setItem:(k,v)=>{(REM()?localStorage:sessionStorage).setItem(k,v);(REM()?sessionStorage:localStorage).removeItem(k)},removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)}};
@@ -229,7 +230,7 @@ $('ph').textContent=p;$('ph').href='tel:'+p.replace(/[^+\d]/g,'');
 }
 async function showExam(code0){
  document.body.classList.add('pubmode');
- $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('feView').hidden=true;$('exView').hidden=false;window.scrollTo(0,0);
+ $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('exView').hidden=false;window.scrollTo(0,0);
  const B=$('exBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="exhome">← ${esc(v('school_name'))} website</button></p>`;
  const goHome=()=>{window.onbeforeunload=null;location.hash='';showSite()};
  const entry=()=>{
@@ -260,17 +261,52 @@ async function showExam(code0){
    window.onbeforeunload=null;
    if(error||!r||r.error){fin=false;$('xs').disabled=false;const k=r&&r.error;$('xm').className='msg';$('xm').textContent=k==='dup'?'Is naam aur roll se exam pehle de diya ja chuka hai.':k==='closed'?'Exam band ho chuka hai.':'Jama nahi hua, internet check karke dobara dabayein.';if(k)clearInterval(tmr);return}
    B.onchange=null;const pct=Math.round(r.score*100/r.total),msg=pct>=80?'Shabash! 🌟':pct>=50?'Achha prayas! 👍':'Aur mehnat karein 💪';
-   B.innerHTML=`<div class="hx"><div class="em">${pct>=80?'🏆':pct>=50?'🎉':'💪'}</div><h2>${msg}</h2><p>${esc(nm)}</p></div><div class="fc" style="text-align:center"><div class="ring" style="--p:${pct}"><div><b>${r.score}/${r.total}</b><small class="mut">${pct}%</small></div></div>${r.max>r.total?`<p>Kul number: <b>${r.marks} / ${r.max}</b></p>`:''}<p class="ok">✅ Aapka result save ho gaya hai.</p></div>`
+   B.innerHTML=`<div class="hx"><div class="em">${pct>=80?'🏆':pct>=50?'🎉':'💪'}</div><h2>${msg}</h2><p>${esc(nm)}</p></div><div class="fc" style="text-align:center"><div class="ring" style="--p:${pct}"><div><b>${r.score}/${r.total}</b><small class="mut">${pct}%</small></div></div>${r.max>r.total?`<p>Kul number: <b>${r.marks} / ${r.max}</b></p>`:''}<p class="ok">✅ Aapka result save ho gaya hai.</p><p><button class="g" id="rs_p">📸 Result Pic (Share)</button> <button class="g" id="rs_d">⬇️ Pic Download</button></p></div>`
    +(r.review?`<h3 style="margin:18px 0 8px">Jawab dekhein</h3>${items.map((q,i)=>{const rv=r.review[i]||{},ok=rv.y===rv.c;return `<div class="xq rv ${ok?'ok':'no'}"><div class="xqh"><span class="xn">${i+1}</span><b>${esc(q.q)}</b></div><p style="margin:4px 0">${ok?'✅':'❌'} Aapka jawab: ${rv.y===null||rv.y===undefined?'chhoda':'('+L[rv.y]+') '+esc((q.o||[])[rv.y])}</p>${ok?'':`<p style="margin:0;color:#16A34A;font-weight:700">Sahi jawab: (${L[rv.c]}) ${esc((q.o||[])[rv.c])}</p>`}</div>`}).join('')}`:'')+home;
    $('exhome').onclick=goHome;window.scrollTo(0,0);
+   const mine=async dl=>{try{const bl=await resultCardBlob({name:nm,cls:ex.class,roll:rl,photo:null,title:ex.title,subject:ex.subject,date:'',score:r.score,total:r.total});await picOut(bl,'Result-'+String(nm).replace(/\s+/g,'-')+'.png','',dl)}catch(e){alert('Pic nahi ban payi: '+e.message)}};
+   $('rs_p').onclick=()=>mine(false);$('rs_d').onclick=()=>mine(true);
   };
   $('xs').onclick=()=>submit(false);
  };
  entry();
 }
+async function showResult(){
+ document.body.classList.add('pubmode');
+ $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=false;window.scrollTo(0,0);
+ const B=$('rsBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="rshome">← ${esc(v('school_name'))} website</button></p>`,goHome=()=>{location.hash='';showSite()};
+ B.innerHTML='<p class="mut">Loading...</p>';
+ let meta=[];try{const {data}=await sb.rpc('exam_meta');meta=data||[]}catch(e){}
+ const classes=[...new Set(meta.map(m=>m.c))];
+ const entry=()=>{
+  if(!classes.length){B.innerHTML=`<div class="hx"><div class="em">🏆</div><h2>Result Dekhein</h2><p>Abhi koi result uplabdh nahi hai</p></div>`+home;$('rshome').onclick=goHome;return}
+  B.innerHTML=`<div class="hx"><div class="em">🏆</div><h2>Result Dekhein</h2><p>Apne bachhe ka exam result dekhein</p></div><div class="fc"><label>Class<select id="rs_c">${classes.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label><label>Exam ki date<select id="rs_d"></select></label><label>Bachhe ka Roll no.<input id="rs_r" inputmode="numeric" maxlength="9" placeholder="Jaise: 12"></label><label>Aapka phone number <small class="mut">(jo coaching me save hai)</small><input id="rs_p" inputmode="tel" maxlength="14" placeholder="10 ank ka number"></label><button class="bigb" id="rs_go">Result dekhein →</button><p class="msg" id="rs_m" style="text-align:center;margin:10px 0 0"></p></div><ul class="tips"><li>🔒 Sirf wahi number chalega jo coaching me aapka save hai.</li></ul>`+home;
+  const fill=()=>{const m=new Map();meta.filter(x=>x.c===$('rs_c').value).forEach(x=>{(m.get(x.d)||m.set(x.d,[]).get(x.d)).push(x.s)});$('rs_d').innerHTML=[...m.entries()].map(([d,ss])=>`<option value="${d}">${fmt(d)} · ${esc(ss.join(', '))}</option>`).join('')};
+  fill();$('rs_c').onchange=fill;$('rshome').onclick=goHome;
+  $('rs_go').onclick=async()=>{
+   const cls=$('rs_c').value,dt=$('rs_d').value,r=$('rs_r').value.trim(),ph=$('rs_p').value.replace(/\D/g,'');
+   if(!dt){$('rs_m').textContent='Exam ki date chunein';return}
+   if(!/^\d{1,9}$/.test(r)){$('rs_m').textContent='Roll no. daalein';return}
+   if(ph.length<10){$('rs_m').textContent='10 ank ka phone number daalein';return}
+   $('rs_m').className='ok';$('rs_m').textContent='Dekh rahe hain...';$('rs_go').disabled=true;
+   const {data:d,error}=await sb.rpc('result_lookup',{cls,dt,r:+r,ph});$('rs_go').disabled=false;
+   if(error||!d||d.error){$('rs_m').className='msg';const k=d&&d.error;$('rs_m').textContent=k==='locked'?'Bahut zyada galat koshish hui. 15 minute baad dobara try karein.':k==='nomatch'?'Class, Roll no. ya phone number match nahi hua. Wahi number daalein jo coaching me save hai.':'Kuch gadbad hui, dobara try karein.';return}
+   show(d);
+  };
+ };
+ const show=d=>{
+  B.innerHTML=`<div class="ph"><div class="pha">${d.photo?`<img src="${esc(d.photo)}" alt="">`:`<span>${esc((d.name||'?').charAt(0).toUpperCase())}</span>`}</div><div class="phi"><h2>${esc(d.name)}</h2><div><span class="pill">${esc(cn(d.class))}</span>${d.roll?`<span class="pill">Roll ${esc(d.roll)}</span>`:''}</div></div></div>`
+  +((d.exams||[]).length?d.exams.map((e,i)=>{const pct=Math.round(e.score*100/e.total);return `<div class="kc"><b style="font-size:19px">${esc(e.subject)}${e.title?' · '+esc(e.title):''}</b><br><small class="mut">${fmt(e.d)}</small><div class="ring" style="--p:${pct}"><div><b>${e.score}/${e.total}</b><small class="mut">${pct}%</small></div></div><p style="text-align:center;margin:4px 0">🏅 Rank ${e.rank} / ${e.n} · Class average ${e.avg} · Topper ${e.top}</p><p style="text-align:center"><button class="g" data-rp="${i}">📸 Result Pic (Share)</button> <button class="g" data-rd="${i}">⬇️ Pic Download</button></p></div>`}).join(''):'<div class="kc"><p class="mut" style="text-align:center">Is date par is class ka aapka result nahi mila</p></div>')
+  +`<p style="text-align:center"><button class="g" id="rs_again">Dobara dekhein</button></p>`+home;
+  $('rs_again').onclick=entry;$('rshome').onclick=goHome;window.scrollTo(0,0);
+  B.onclick=async e=>{const b=e.target.closest('[data-rp],[data-rd]');if(!b)return;const dl=b.dataset.rd!==undefined,e2=d.exams[+(dl?b.dataset.rd:b.dataset.rp)];
+   try{const bl=await resultCardBlob({name:d.name,cls:d.class,roll:d.roll,photo:d.photo,title:e2.title,subject:e2.subject,date:String(e2.d).split('-').reverse().join('-'),score:e2.score,total:e2.total,rank:e2.rank,n:e2.n,avg:e2.avg,top:e2.top});await picOut(bl,'Result-'+String(d.name).replace(/\s+/g,'-')+'.png','',dl)}catch(er){alert('Pic nahi ban payi: '+er.message)}};
+ };
+ entry();
+}
 async function showFee(){
  document.body.classList.add('pubmode');
- $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('exView').hidden=true;$('feView').hidden=false;window.scrollTo(0,0);
+ $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('exView').hidden=true;$('rsView').hidden=true;$('feView').hidden=false;window.scrollTo(0,0);
  const B=$('feBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="fehome">← ${esc(v('school_name'))} website</button></p>`;
  const goHome=()=>{location.hash='';showSite()};
  const entry=()=>{
@@ -301,7 +337,7 @@ async function showFee(){
 }
 async function showPub(t){
  document.body.classList.add('pubmode');
- $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=false;$('exView').hidden=true;$('feView').hidden=true;
+ $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=false;$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;
  $('pubBody').innerHTML='<p class="mut">Loading...</p>';window.scrollTo(0,0);
  const {data:d}=sb?await sb.rpc('public_profile',{t}):{data:null};
  const home=`<p style="margin-top:20px"><button class="g" id="pubhome">← ${esc(v('school_name'))} website</button></p>`;
@@ -379,9 +415,9 @@ const TABS={
 const ICON={fees:'💰',salary:'💼',site:'✏️',staff:'👥',students:'🎓',sa:'✅',ta:'🧑‍🏫',teachers:'👩‍🏫',notices:'📢',gallery:'🖼️',reminder:'🔔',report:'📊',feehist:'📜',ssearch:'🔍',missing:'❓',birthdays:'🎂',holidays:'🏖️',feeset:'🧾',batches:'🕐',classes:'🏫',exam:'📋',examres:'🏆'};
 let BAR='home';
 const setBar=a=>{BAR=a;renderBar();$('waf').classList.toggle('nop',a==='panel')};
-function showSite(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=false;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;setBar('home');window.scrollTo(0,0)}
-function showAdm(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=false;$('panelView').hidden=true;$('sheet').hidden=true;setBar('adm');window.scrollTo(0,0)}
-function showPanel(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=false;$('sheet').hidden=true;setBar('panel');window.scrollTo(0,0)}
+function showSite(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=false;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;setBar('home');window.scrollTo(0,0)}
+function showAdm(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=false;$('panelView').hidden=true;$('sheet').hidden=true;setBar('adm');window.scrollTo(0,0)}
+function showPanel(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=false;$('sheet').hidden=true;setBar('panel');window.scrollTo(0,0)}
 const barLabel=()=>{renderBar();renderBday()};
 async function renderBday(){
  const el=$('bday'),adm=ME&&(ME.access==='owner'||ME.access==='admin');
@@ -437,7 +473,7 @@ const GROUPS=[['📁 Management',['ssearch','fees','feeset','report','feehist','
 const FOLD=[['Attendance','nav_att','✅'],['Management','nav_mgt','💼'],['Exam','nav_exm','📋']];
 function folderKeys(n){const ks=Object.keys(TABS).filter(allowed),g=GROUPS.find(g=>g[0].includes(n));return g?g[1].filter(k=>ks.includes(k)):[]}
 function renderBar(){
- const t=T[L],it=[['home','🏠',t.nav_home],['adm','📝',t.nav_adm],['exd','🧪',t.nav_exd],['fck','💰',t.nav_fck],['inv','🎁',t.nav_inv]];
+ const t=T[L],it=[['home','🏠',t.nav_home],['adm','📝',t.nav_adm],['exd','🧪',t.nav_exd],['fck','💰',t.nav_fck],['rsl','🏆',t.nav_rsl],['inv','🎁',t.nav_inv]];
  if(ME)FOLD.forEach(([n,k,ic])=>{if(folderKeys(n).length)it.push(['f:'+n,ic,t[k]])});
  it.push(['exp','🧭',t.nav_exp],['panel',ME?'🎮':'🔐',ME?t.nav_pnl:t.stf]);
  $('bar').innerHTML=it.map(([id,ic,l])=>`<button data-b="${id}" class="${id===BAR?'on':''}"><span>${ic}</span>${esc(l)}</button>`).join('');
@@ -456,6 +492,7 @@ function barGo(id){
  if(id==='inv')return invite();
  if(id==='exd')return showExam('');
  if(id==='fck')return showFee();
+ if(id==='rsl')return showResult();
  if(id==='home')return showSite();
  if(id==='adm')return showAdm();
  if(id==='exp')return openExplore();
@@ -849,12 +886,17 @@ async function examresTab(){
   const n=(R||[]).length,tot=x.items.length;
   if(!n){$('er_o').innerHTML='<p class="mut">Abhi kisi ne ye exam nahi diya.</p>';return}
   const avg=R.reduce((a,r)=>a+r.score,0)/n,hi=R[0].score,lo=R[n-1].score;
-  $('er_o').innerHTML=`<div class="rg"><div class="rc"><small>Bachhon ne diya</small><b>${n}</b></div><div class="rc"><small>Average</small><b>${avg.toFixed(1)}/${tot}</b></div><div class="rc"><small>Sabse zyada</small><b style="color:var(--neon)">${hi}/${tot}</b></div><div class="rc"><small>Sabse kam</small><b style="color:var(--red)">${lo}/${tot}</b></div></div><p><button class="g" id="er_p">🖨️ Print / PDF</button> <button class="g" id="er_s">📤 Share</button></p><div class="wrap"><table><tr><th>Rank</th><th>Naam</th><th>Number</th><th></th></tr>${R.map((r,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${esc(r.name)}${r.roll?` <small class="mut">Roll ${esc(r.roll)}</small>`:''}<br><small class="mut">${fmt(r.submitted_at)}</small></td><td><b>${r.score}/${r.total}</b><br><small class="mut">${Math.round(r.score*100/r.total)}%${x.marks>1?' · '+r.score*x.marks+' number':''}</small></td><td><button class="r" data-rd="${r.id}">✕</button></td></tr>`).join('')}</table></div>`;
+  $('er_o').innerHTML=`<div class="rg"><div class="rc"><small>Bachhon ne diya</small><b>${n}</b></div><div class="rc"><small>Average</small><b>${avg.toFixed(1)}/${tot}</b></div><div class="rc"><small>Sabse zyada</small><b style="color:var(--neon)">${hi}/${tot}</b></div><div class="rc"><small>Sabse kam</small><b style="color:var(--red)">${lo}/${tot}</b></div></div><p><button class="g" id="er_p">🖨️ Print / PDF</button> <button class="g" id="er_s">🖼️ Result Pic (Share)</button> <button class="g" id="er_d">⬇️ Pic Download</button></p><div class="wrap"><table><tr><th>Rank</th><th>Naam</th><th>Number</th><th></th></tr>${R.map((r,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${esc(r.name)}${r.roll?` <small class="mut">Roll ${esc(r.roll)}</small>`:''}<br><small class="mut">${fmt(r.submitted_at)}</small></td><td><b>${r.score}/${r.total}</b><br><small class="mut">${Math.round(r.score*100/r.total)}%${x.marks>1?' · '+r.score*x.marks+' number':''}</small></td><td><button class="g" data-rp="${r.id}">🖼️</button> <button class="r" data-rd="${r.id}">✕</button></td></tr>`).join('')}</table></div>`;
   $('er_p').onclick=()=>{let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
    pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px"><button id="pv_p">🖨️ Print / PDF</button><button id="pv_c">Band karein</button></div><div style="max-width:760px;margin:0 auto;padding:18px;font:16px/1.5 sans-serif"><h2 style="text-align:center;margin:0">${esc(v('school_name'))}</h2><p style="text-align:center"><b>Result: ${esc(x.title||'Exam')}</b><br>${esc(cn(x.class))} · ${esc(x.subject)} · ${fmt(x.exam_date)}</p><table style="width:100%;border-collapse:collapse" border="1" cellpadding="6"><tr><th>Rank</th><th>Naam</th><th>Roll</th><th>Number</th><th>%</th></tr>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.roll||'')}</td><td>${r.score}/${r.total}</td><td>${Math.round(r.score*100/r.total)}%</td></tr>`).join('')}</table></div>`;
    pv.hidden=false;$('pv_p').onclick=()=>window.print();$('pv_c').onclick=()=>{pv.hidden=true}};
-  $('er_s').onclick=()=>{const t=`${v('school_name')} - Result\n${cn(x.class)} ${x.subject} (${x.title||'Exam'})\n`+R.slice(0,10).map((r,i)=>`${i+1}. ${r.name} - ${r.score}/${r.total}`).join('\n')+`\nAverage: ${avg.toFixed(1)}/${tot}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
-  $('er_o').onclick=async e=>{const d=e.target.dataset.rd;if(d&&confirm('Ye result hata dein? (Bachha dobara exam de sakega)')){const {error}=await sb.from('exam_results').delete().eq('id',d);if(error)alert(error.message);else draw()}};
+  const rsh=async(btn,dl)=>{const old=btn.textContent;btn.disabled=true;btn.textContent='⏳ Pic ban rahi hai...';try{const bl=await resultSheetBlob(x,R);await picOut(bl,'Result-'+String(x.subject||'Exam').replace(/\s+/g,'-')+'.png','',dl)}catch(e){alert('Pic nahi ban payi: '+e.message)}btn.disabled=false;btn.textContent=old};
+  $('er_s').onclick=()=>rsh($('er_s'),false);$('er_d').onclick=()=>rsh($('er_d'),true);
+  $('er_o').onclick=async e=>{const rpb=e.target.closest('[data-rp]');
+   if(rpb){const r=R.find(y=>y.id===rpb.dataset.rp);rpb.disabled=true;try{let stu=null;if(/^\d+$/.test(String(r.roll||''))){const {data:sd}=await sb.from('students').select('name,class,roll,photo_url,phone').eq('roll',+r.roll).limit(1);stu=sd&&sd[0]}
+    const rank=1+R.filter(z=>z.score>r.score).length,bl=await resultCardBlob({name:r.name,cls:x.class,roll:r.roll,photo:stu&&stu.photo_url,title:x.title,subject:x.subject,date:x.exam_date?String(x.exam_date).split('-').reverse().join('-'):'',score:r.score,total:r.total,rank,n,avg:+avg.toFixed(1),top:hi});
+    await picOut(bl,'Result-'+String(r.name).replace(/\s+/g,'-')+'.png',stu&&stu.phone,false)}catch(er){alert('Pic nahi ban payi: '+er.message)}rpb.disabled=false;return}
+   const d=e.target.dataset.rd;if(d&&confirm('Ye result hata dein? (Bachha dobara exam de sakega)')){const {error}=await sb.from('exam_results').delete().eq('id',d);if(error)alert(error.message);else draw()}};
  };
  $('er_e').onchange=draw;draw();
 }
@@ -934,8 +976,8 @@ async function wishPic(st){
  if(!st)return;
  const blob=await birthdayBlob(st),fn='Birthday-'+String(st.name||'').replace(/\s+/g,'-')+'.png',file=new File([blob],fn,{type:'image/png'});
  const txt='Happy Birthday '+st.name+'! 🎂🎉 '+v('school_name');
- if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
- const url=URL.createObjectURL(blob),d=String(st.phone||'').replace(/\D/g,''),w=d.length>=10?'https://wa.me/'+(d.length===10?'91'+d:d)+'?text='+encodeURIComponent(txt):'';
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const url=URL.createObjectURL(blob),d=String(st.phone||'').replace(/\D/g,''),w=d.length>=10?'https://wa.me/'+(d.length===10?'91'+d:d):'';
  let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
  pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" download="${fn}" href="${url}">⬇️ Photo save karein</a>${w?`<a class="btn wabtn" target="_blank" rel="noopener" href="${w}">💬 WhatsApp kholein</a>`:''}<button id="pv_c">Band karein</button></div><p class="noprint" style="margin:8px;font:14px sans-serif">Photo save karke WhatsApp me bhejein.</p><img class="idc" style="max-width:96%" src="${url}" alt="Birthday card">`;
  pv.hidden=false;$('pv_c').onclick=()=>{pv.hidden=true};
@@ -976,26 +1018,78 @@ async function feeBlob(mem,total){
 async function feePic(g,due,txt,phone){
  const mem=g.m.filter(x=>(due[x.id]||0)>0).map(x=>({...x,due:due[x.id]}));if(!mem.length)return;
  const blob=await feeBlob(mem,g.due),fn='Fee-Reminder-'+String(mem[0].name||'').replace(/\s+/g,'-')+'.png',file=new File([blob],fn,{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
- const url=URL.createObjectURL(blob),d=String(phone||'').replace(/\D/g,''),w=d.length>=10?'https://wa.me/'+(d.length===10?'91'+d:d)+'?text='+encodeURIComponent(txt):'';
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const url=URL.createObjectURL(blob),d=String(phone||'').replace(/\D/g,''),w=d.length>=10?'https://wa.me/'+(d.length===10?'91'+d:d):'';
  let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
  pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" download="${fn}" href="${url}">⬇️ Photo save karein</a>${w?`<a class="btn wabtn" target="_blank" rel="noopener" href="${w}">💬 WhatsApp kholein</a>`:''}<button id="pv_c">Band karein</button></div><p class="noprint" style="margin:8px;font:14px sans-serif">Photo save karke WhatsApp me bhejein.</p><img class="idc" style="max-width:96%" src="${url}" alt="Fee reminder">`;
  pv.hidden=false;$('pv_c').onclick=()=>{pv.hidden=true};
 }
 
-const PICURL={};
-async function remUpload(g,due){
- const mem=g.m.filter(x=>(due[x.id]||0)>0).map(x=>({...x,due:due[x.id]})),sig=g.k+':'+mem.map(x=>x.id+':'+x.due).join(',');
- if(PICURL[sig])return PICURL[sig];
- const blob=await feeBlob(mem,g.due),path='reminders/'+today()+'-'+(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):Math.random().toString(36).slice(2)+Date.now().toString(36))+'.png';
- const {error}=await sb.storage.from('photos').upload(path,blob,{contentType:'image/png',upsert:false});if(error)throw error;
- return PICURL[sig]=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+/* ---------- Result pics ---------- */
+const RF=(w,z)=>`${w} ${z}px Rajdhani,'Noto Sans Devanagari',sans-serif`;
+const ldImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function rrp(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+async function canvasBlob(W,H,draw){
+ await (document.fonts&&document.fonts.ready);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const get=()=>new Promise((r,j)=>{try{c.toBlob(b=>b?r(b):j(new Error('blob')),'image/png')}catch(e){j(e)}});
+ draw(x,true);try{return await get()}catch(e){draw(x,false);return await get()}
 }
-function waLinkOverlay(link){
+async function picOut(blob,fn,phone,dl){
+ const file=new File([blob],fn,{type:'image/png'});
+ if(!dl&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const url=URL.createObjectURL(blob);
+ if(dl){const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);return}
+ const d=String(phone||'').replace(/\D/g,''),w=d.length>=10?'https://wa.me/'+(d.length===10?'91'+d:d):'https://wa.me/';
  let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
- pv.innerHTML=`<div style="max-width:420px;margin:40px auto;padding:20px;text-align:center;font:16px sans-serif"><p>Pic ka link taiyaar hai. Neeche dabakar parent ka WhatsApp chat kholein.</p><p><a class="btn wabtn" target="_blank" rel="noopener" href="${link}" style="display:inline-block">💬 WhatsApp kholein</a></p><p><button id="pv_c">Band karein</button></p></div>`;
+ pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" download="${fn}" href="${url}">⬇️ Photo save karein</a><a class="btn wabtn" target="_blank" rel="noopener" href="${w}">💬 WhatsApp kholein</a><button id="pv_c">Band karein</button></div><p class="noprint" style="margin:8px;font:14px sans-serif">Photo save karke WhatsApp me bhejein.</p><img class="idc" style="max-width:96%" src="${url}" alt="Result">`;
  pv.hidden=false;$('pv_c').onclick=()=>{pv.hidden=true};
 }
+async function resultSheetBlob(ex,R){
+ const rows=R.slice(0,40),logo=await ldImg('logo.png'),W=1080,RH=86,top=500,H=top+rows.length*RH+200,n=R.length,tot=ex.items.length,avg=n?R.reduce((a,r)=>a+r.score,0)/n:0,hi=n?R[0].score:0;
+ return canvasBlob(W,H,(x,use)=>{
+  x.fillStyle='#F3F7FF';x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#4F46E5');g.addColorStop(1,'#7C3AED');x.fillStyle=g;x.fillRect(0,0,W,300);
+  if(logo)x.drawImage(logo,50,40,120,120);
+  x.textAlign='left';x.fillStyle='#fff';x.font=RF(800,56);x.fillText(v('school_name'),200,100);x.font=RF(500,30);x.fillText(String(v('address')).slice(0,60),200,146);
+  x.font=RF(800,76);x.fillText('Exam Result',50,262);
+  x.fillStyle='#0B1B3F';x.font=RF(700,42);x.fillText(cn(ex.class)+'  ·  '+ex.subject+(ex.title?'  ·  '+ex.title:''),50,365);x.font=RF(500,32);x.fillStyle='#566690';x.fillText((ex.exam_date?String(ex.exam_date).split('-').reverse().join('-'):'')+(n?'   ·   '+n+' bachhon ne diya':''),50,412);
+  [['Average',avg.toFixed(1)+'/'+tot],['Sabse zyada',hi+'/'+tot],['Sabse kam',(n?R[n-1].score:0)+'/'+tot]].forEach(([l,val],i)=>{const bx=50+i*330;rrp(x,bx,436,300,0.1,0)});
+  rows.forEach((r,i)=>{
+   const y=top+i*RH;x.fillStyle=i%2?'#EEF3FF':'#fff';x.fillRect(40,y,W-80,RH);
+   const rank=1+R.filter(z=>z.score>r.score).length,med=rank===1?'#F59E0B':rank===2?'#9CA3AF':rank===3?'#B45309':'#C7D2FE';
+   x.fillStyle=med;x.beginPath();x.arc(100,y+RH/2,28,0,7);x.fill();x.fillStyle=rank<=3?'#fff':'#3730A3';x.font=RF(800,32);x.textAlign='center';x.fillText(String(rank),100,y+RH/2+11);x.textAlign='left';
+   let z=38;x.font=RF(700,z);while(x.measureText(r.name||'').width>520&&z>24){z-=2;x.font=RF(700,z)}x.fillStyle='#0B1B3F';x.fillText(r.name||'',160,y+38);
+   x.font=RF(500,26);x.fillStyle='#566690';x.fillText(r.roll?'Roll '+r.roll:'',160,y+72);
+   x.textAlign='right';x.font=RF(800,40);x.fillStyle='#4F46E5';x.fillText(r.score+'/'+r.total,860,y+54);x.font=RF(600,32);x.fillStyle='#566690';x.fillText(Math.round(r.score*100/r.total)+'%',1020,y+54);x.textAlign='left';
+  });
+  x.fillStyle='#0B1B3F';x.font=RF(600,34);x.fillText(v('school_name')+'  ·  '+v('phone'),50,H-70);
+ });
+}
+async function resultCardBlob(o){
+ const [ph,logo]=await Promise.all([ldImg(o.photo),ldImg('logo.png')]);
+ const W=1080,H=1400,pct=Math.round(o.score*100/o.total),msg=pct>=80?'Shabash! 🌟':pct>=50?'Achha prayas! 👍':'Aur mehnat karein 💪',ini=(o.name||'?').trim().charAt(0).toUpperCase(),col=pct>=80?'#16A34A':pct>=50?'#F59E0B':'#DC2626';
+ return canvasBlob(W,H,(x,use)=>{
+  x.fillStyle='#F3F7FF';x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#4F46E5');g.addColorStop(1,'#7C3AED');x.fillStyle=g;x.fillRect(0,0,W,380);
+  if(logo)x.drawImage(logo,50,40,110,110);
+  x.textAlign='left';x.fillStyle='#fff';x.font=RF(800,52);x.fillText(v('school_name'),190,92);x.font=RF(500,28);x.fillText(String(v('address')).slice(0,60),190,134);x.font=RF(800,64);x.fillText('Result Card',50,240);
+  rrp(x,70,330,940,930,50);x.fillStyle='#fff';x.fill();x.strokeStyle='#D3DFF5';x.lineWidth=3;x.stroke();
+  x.save();x.beginPath();x.arc(540,330,125,0,7);x.clip();
+  if(use&&ph){const k=Math.max(250/ph.width,250/ph.height),w=ph.width*k,h=ph.height*k;x.drawImage(ph,540-w/2,330-h/2,w,h)}else{x.fillStyle='#E8F0FF';x.fillRect(415,205,250,250);x.fillStyle='#4F46E5';x.font=RF(800,130);x.textAlign='center';x.fillText(ini,540,375);x.textAlign='left'}
+  x.restore();x.lineWidth=12;x.strokeStyle='#fff';x.beginPath();x.arc(540,330,125,0,7);x.stroke();x.lineWidth=6;x.strokeStyle='#7C3AED';x.beginPath();x.arc(540,330,131,0,7);x.stroke();
+  x.textAlign='center';let z=70;x.font=RF(800,z);while(x.measureText(o.name||'').width>820&&z>34){z-=4;x.font=RF(800,z)}x.fillStyle='#0B1B3F';x.fillText(o.name||'',540,530);
+  x.font=RF(600,40);x.fillStyle='#566690';x.fillText(cn(o.cls)+(o.roll?'  ·  Roll '+o.roll:''),540,590);
+  x.font=RF(700,44);x.fillStyle='#4F46E5';x.fillText((o.subject||'Exam')+(o.title?'  ·  '+o.title:''),540,660);if(o.date){x.font=RF(500,32);x.fillStyle='#566690';x.fillText(o.date,540,708)}
+  x.lineWidth=28;x.strokeStyle='#E5E7EB';x.beginPath();x.arc(540,880,125,0,7);x.stroke();x.strokeStyle=col;x.lineCap='round';x.beginPath();x.arc(540,880,125,-Math.PI/2,-Math.PI/2+Math.PI*2*pct/100);x.stroke();x.lineCap='butt';
+  x.fillStyle='#0B1B3F';x.font=RF(800,72);x.fillText(o.score+'/'+o.total,540,895);x.font=RF(600,34);x.fillStyle='#566690';x.fillText(pct+'%',540,940);
+  const ch=[];if(o.rank)ch.push(['Rank',o.rank+'/'+o.n]);if(o.avg!=null)ch.push(['Class average',o.avg]);if(o.top!=null)ch.push(['Topper',o.top]);
+  ch.forEach(([l,val],i)=>{const w=270,gap=20,sx=540-(ch.length*w+(ch.length-1)*gap)/2+i*(w+gap);rrp(x,sx,1050,w,110,24);x.fillStyle='#EEF3FF';x.fill();x.fillStyle='#566690';x.font=RF(600,28);x.fillText(l,sx+w/2,1090);x.fillStyle='#0B1B3F';x.font=RF(800,44);x.fillText(String(val),sx+w/2,1140)});
+  x.fillStyle=col;x.font=RF(800,56);x.fillText(msg,540,1225);
+  x.textAlign='left';x.fillStyle='#566690';x.font=RF(500,32);x.fillText('📞 '+v('phone')+'   ·   '+v('school_name'),70,1350);
+ });
+}
+
 /* ---------- Birthdays (upcoming) ---------- */
 async function bdayTab(){
  const m=$('pmain');m.innerHTML='<p class="mut">Loading...</p>';
@@ -1222,7 +1316,7 @@ async function feesTab(){
   const L=all.filter(g=>(sh==='all'||g.due>0)&&(cl==='ALL'||g.m.some(x=>x.class===cl))&&(!q||g.m.some(x=>String(x.name).toLowerCase().includes(q)))).sort((a,b)=>b.due-a.due);
   const tot=L.reduce((a,g)=>a+g.due,0),nb=L.filter(g=>g.due>0).length;
   $('fsum').innerHTML=`<div class="rg"><div class="rc"><small>Kul baki</small><b style="color:var(--red)">${money(tot)}</b></div><div class="rc"><small>Baki wale parivar/bachhe</small><b>${nb}</b></div></div>`;
-  $('fl2').innerHTML=L.length?`<table><tr><th>Bachhe aur baki fees</th><th>Reminder</th></tr>${L.map(g=>{const sh2=g.m.filter(x=>sh==='all'||(due[x.id]||0)>0);return `<tr><td>${sh2.map(x=>`<a data-p="${x.id}" style="cursor:pointer;color:var(--gold);font-weight:700">${esc(x.name)}</a> <small class="mut">${esc(cn(x.class))}</small>${x.status!=='active'?` <span class="pill">${x.status==='left'?'Left':'Pass out'}</span>`:''} · ${money(Math.max(due[x.id]||0,0))}`).join('<br>')}${g.m.length>1?`<br><b>👨‍👩‍👧 Kul: ${money(g.due)}</b>`:''}${lvl('student')==='edit'?`<br><button class="g" data-pay="${g.k}">💵 Fee jama</button>`:''}</td><td>${g.due>0?`${g.phone?`<button class="g wabtn" data-rem="${g.k}" data-ph="${esc(g.phone)}">📩 Reminder (Pic)</button>`:'<small class="mut">Phone nahi</small>'} <button class="g" data-share="${g.k}">📤</button>`+extras(g).map(c=>`<br><button class="g wabtn" data-rem="${g.k}" data-ph="${esc(c.phone)}">📩 ${esc(c.label||'Other')} (Pic)</button>`).join(''):'<small class="ok">Baki nahi</small>'}</td></tr>`}).join('')}</table>`:'<p class="ok">Kisi ki fees baki nahi hai 🎉</p>';
+  $('fl2').innerHTML=L.length?`<table><tr><th>Bachhe aur baki fees</th><th>Reminder</th></tr>${L.map(g=>{const sh2=g.m.filter(x=>sh==='all'||(due[x.id]||0)>0);return `<tr><td>${sh2.map(x=>`<a data-p="${x.id}" style="cursor:pointer;color:var(--gold);font-weight:700">${esc(x.name)}</a> <small class="mut">${esc(cn(x.class))}</small>${x.status!=='active'?` <span class="pill">${x.status==='left'?'Left':'Pass out'}</span>`:''} · ${money(Math.max(due[x.id]||0,0))}`).join('<br>')}${g.m.length>1?`<br><b>👨‍👩‍👧 Kul: ${money(g.due)}</b>`:''}${lvl('student')==='edit'?`<br><button class="g" data-pay="${g.k}">💵 Fee jama</button>`:''}</td><td>${g.due>0?`<button class="g wabtn" data-share="${g.k}">📷 Pic</button> `+(wa(g)?`<a class="btn" target="_blank" rel="noopener" href="${wa(g)}">💬 Text</a>`:'<small class="mut">Phone nahi</small>')+extras(g).map(c=>`<br><a class="btn wabtn" target="_blank" rel="noopener" href="${wa(g,c.phone)}">📩 ${esc(c.label||'Other')}</a>`).join(''):'<small class="ok">Baki nahi</small>'}</td></tr>`}).join('')}</table>`:'<p class="ok">Kisi ki fees baki nahi hai 🎉</p>';
  };
  $('fc').onchange=$('fs').onchange=draw;$('fq').oninput=draw;
  const payForm=key=>{
@@ -1238,16 +1332,11 @@ async function feesTab(){
   };
  };
  $('fl2').onclick=async e=>{
-  const id=e.target.dataset.p,py=e.target.dataset.pay,rb=e.target.closest('[data-rem]'),sb2=e.target.closest('[data-share]');
+  const id=e.target.dataset.p,py=e.target.dataset.pay,sb2=e.target.closest('[data-share]');
   if(id)profile('student',id);if(py)payForm(py);
-  if(sb2){const g=all.find(x=>x.k===sb2.dataset.share),old=sb2.textContent;sb2.disabled=true;sb2.textContent='⏳';
-   try{await feePic(g,due,msg(g),g.phone)}catch(er){alert('Pic nahi ban payi: '+er.message)}
+  if(sb2){const g=all.find(x=>x.k===sb2.dataset.share),old=sb2.textContent;sb2.disabled=true;sb2.textContent='⏳ Pic ban rahi hai...';
+   try{await feePic(g,due,'',g.phone)}catch(er){alert('Pic nahi ban payi: '+er.message)}
    sb2.disabled=false;sb2.textContent=old}
-  if(rb){const g=all.find(x=>x.k===rb.dataset.rem),old=rb.textContent,ph=String(rb.dataset.ph||'').replace(/\D/g,''),w=window.open('','_blank');rb.disabled=true;rb.textContent='⏳ Pic ban rahi hai...';
-   try{const url=await remUpload(g,due),link='https://wa.me/'+(ph.length===10?'91'+ph:ph)+'?text='+encodeURIComponent(msg(g)+'\n\nFee card (photo): '+url);
-    if(w&&!w.closed)w.location.href=link;else waLinkOverlay(link)}
-   catch(er){if(w)w.close();alert('Pic upload nahi ho payi: '+er.message+'. Share wala 📤 button use karein.')}
-   rb.disabled=false;rb.textContent=old}
  };
  draw();
  if(isAdm()){
@@ -2324,6 +2413,24 @@ Photo save karke WhatsApp me bhejein|फोटो सेव करके व्�
 Pic upload nahi ho payi: {}. Share wala 📤 button use karein.|फोटो अपलोड नहीं हो पाई: {}। शेयर वाला 📤 बटन इस्तेमाल करें।|Could not upload the pic: {}. Use the 📤 share button.
 {} (Pic)|{} (फोटो)|{} (Pic)
 Pic ka link taiyaar hai. Neeche dabakar parent ka WhatsApp chat kholein|फोटो का लिंक तैयार है। नीचे दबाकर अभिभावक का व्हाट्सऐप चैट खोलें|The pic link is ready. Tap below to open the parent's WhatsApp chat
+Result Dekhein|रिज़ल्ट देखें|View Result
+Result dekhein →|रिज़ल्ट देखें →|View result →
+Result dekhein|रिज़ल्ट देखें|View result
+Exam ki date|परीक्षा की तारीख|Exam date
+Bachhe ka Roll no|बच्चे का रोल नं.|Child's roll no
+Class, Roll no. ya phone number match nahi hua. Wahi number daalein jo coaching me save hai|कक्षा, रोल नं. या फोन नंबर मेल नहीं खाया। वही नंबर लिखें जो कोचिंग में सेव है|Class, roll no. or phone number did not match. Enter the number saved with the coaching
+Abhi koi result uplabdh nahi hai|अभी कोई रिज़ल्ट उपलब्ध नहीं है|No results are available yet
+Is date par is class ka aapka result nahi mila|इस तारीख को इस कक्षा का आपका रिज़ल्ट नहीं मिला|No result found for you on this date in this class
+Apne bachhe ka exam result dekhein|अपने बच्चे का परीक्षा रिज़ल्ट देखें|View your child's exam result
+Exam ki date chunein|परीक्षा की तारीख चुनें|Choose the exam date
+Result Card|रिज़ल्ट कार्ड|Result Card
+Result Pic (Share)|रिज़ल्ट फोटो (शेयर)|Result Pic (Share)
+Pic Download|फोटो डाउनलोड|Pic Download
+Class average|कक्षा का औसत|Class average
+Topper|टॉपर|Topper
+Rank {} / {}|रैंक {} / {}|Rank {} / {}
+Pic|फोटो|Pic
+Photo|फोटो|Photo
 `;
 const I18=(()=>{
  const ex=new Map(),core=new Map(),tp=[],cr=x=>x.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}]+$/u,'');
@@ -2374,7 +2481,7 @@ i18Obs.observe(document.body,{childList:true,subtree:true,characterData:true,att
 
 i18Apply();
 loadHolidayBanner();
-const hp=()=>{let m=location.hash.match(/^#p=([A-Za-z0-9]{16,64})$/);if(m)return showPub(m[1]);m=location.hash.match(/^#exam(?:=(\d{4,8}))?$/);if(m)return showExam(m[1]||'');if(location.hash==='#fee')showFee()};
+const hp=()=>{let m=location.hash.match(/^#p=([A-Za-z0-9]{16,64})$/);if(m)return showPub(m[1]);m=location.hash.match(/^#exam(?:=(\d{4,8}))?$/);if(m)return showExam(m[1]||'');if(location.hash==='#result')return showResult();if(location.hash==='#fee')showFee()};
 hp();addEventListener('hashchange',hp);
 </script>
 </body>
