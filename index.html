@@ -651,6 +651,11 @@ async function attendance(list,att,idCol,byClass){
   let q=sb.from(list).select('*');if(byClass){AT.b=$('bt').value;AT.c=$('cl').value;q=q.eq('status','active');if(AT.b==='NONE')q=q.is('batch_id',null);else if(AT.b!=='ALL')q=q.eq('batch_id',AT.b);if(AT.c!=='ALL')q=q.eq('class',AT.c);q=q.order('roll',{nullsFirst:false}).order('name')}else q=q.order('name');
   const [{data:people},{data:rec}]=await Promise.all([q,sb.from(att).select('*').eq('date',dt)]);
   const ids=(people||[]).map(p=>p.id),cur={};(rec||[]).forEach(r=>cur[r[idCol]]=r.status);
+  const DU={},FT={};let sfee=false;
+  if(byClass&&lvl('student')!=='none'&&ids.length){sfee=true;try{const {data:bl}=await sb.rpc('balances',{t:'student'});(bl||[]).forEach(b=>{DU[b.pid]=+b.charged-+b.paid-+b.discounted});
+   const fids=[...new Set((people||[]).map(p=>p.family_id).filter(Boolean))];
+   if(fids.length){const {data:fm}=await sb.from('students').select('id,family_id').in('family_id',fids);(fm||[]).forEach(x=>{FT[x.family_id]=(FT[x.family_id]||0)+Math.max(DU[x.id]||0,0)})}}catch(e){sfee=false}}
+  const feeLine=p=>{if(!sfee)return '';const d=Math.max(DU[p.id]||0,0);return `<small>💰 ${d>0?`<b style="color:var(--red)">Baki ${money(d)}</b>`:'<span class="ok">Baki nahi ✓</span>'}${p.family_id&&(FT[p.family_id]||0)>0?` · 👨‍👩‍👧 Family baki ${money(FT[p.family_id])}`:''}</small>`};
   const {data:hd}=await sb.from('holidays').select('*').eq('day',dt).maybeSingle();const hol=!!hd&&HOVR!==dt;
   const CTm={};if(byClass&&ids.length){const {data:cts}=await sb.from('student_contacts').select('student_id,label,phone').in('student_id',ids);(cts||[]).forEach(c=>{(CTm[c.student_id]=CTm[c.student_id]||[]).push(c)})}
   const from=new Date(new Date(dt+'T00:00:00').getTime()-45*864e5).toLocaleDateString('sv');
@@ -666,7 +671,7 @@ async function attendance(list,att,idCol,byClass){
   const hbanner=hol?`<div class="card2" style="border-color:var(--red)"><b>🏖️ ${fmt(dt)} ko coaching band hai</b>${hd.reason?' · Karan: '+esc(hd.reason):''}<div class="pact" style="margin-top:8px">${isAdm()?'<button class="g" id="hd_o">Is din ko open karein</button>':''}<button class="g" id="hd_i">Phir bhi hazri lein</button></div></div>`:(isAdm()?'<p><button class="g" id="hd_n">🏖️ Is din coaching band karein</button></p>':'');
   $('ab').innerHTML=hbanner+(hol?'':(todayAb.length?`<div class="card2"><b>🔴 ${fmt(dt)} ke Absent (${todayAb.length})</b><table>${todayAb.map(p=>`<tr><td>${esc(p.name)}${streak[p.id]?`<br><small class="mut">pichhle ${streak[p.id]} din se bhi absent</small>`:''}</td><td>${cb(p)}</td></tr>`).join('')}</table></div>`:''))
   +(last?`<div class="card2"><b>Pichli attendance (${fmt(last)}):</b> ${ab.length?`<span style="color:var(--red)">${ab.length} absent</span><table>${ab.map(p=>`<tr><td>${esc(p.name)}<br><small style="color:var(--red)">🔴 ${streak[p.id]} din se absent</small></td><td>${cb(p)}</td></tr>`).join('')}</table>`:'<span class="ok">sab aaye ✅</span>'}</div>`:'<p class="mut">Pichli attendance ka record abhi nahi hai.</p>');
-  $('lst').innerHTML=hol?'':(people||[]).map(p=>`<div class="ac"><div class="ach"><div class="aca">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="">`:`<span>${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span>`}</div><div class="acn"><b>${byClass&&p.roll?esc(p.roll)+'. ':''}${esc(p.name)}</b><small class="mut">${byClass?esc(cn(p.class))+(bn(p.batch_id)?' · 🕐 '+esc(bn(p.batch_id)):''):esc(p.post||'')}</small>${streak[p.id]?`<small class="stk">🔴 ${streak[p.id]} din se absent</small>`:''}</div></div><div class="seg">${[['P','✅','Present'],['A','❌','Absent'],['L','🟡','Leave']].map(([s,i,l])=>`<label class="sg ${s}"><input type="radio" name="r_${p.id}" value="${s}" ${(cur[p.id]||'P')===s?'checked':''}><span>${i} ${l}</span></label>`).join('')}</div></div>`).join('')||'<p class="mut">Is chunav me koi nahi hai.</p>';
+  $('lst').innerHTML=hol?'':(sfee&&(people||[]).length?`<p class="mut">💰 Is list ka kul baki: <b>${money((people||[]).reduce((a,p)=>a+Math.max(DU[p.id]||0,0),0))}</b> · ${(people||[]).filter(p=>(DU[p.id]||0)>0).length} bachhe</p>`:'')+(people||[]).map(p=>`<div class="ac"><div class="ach"><div class="aca">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="">`:`<span>${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span>`}</div><div class="acn"><b>${byClass&&p.roll?esc(p.roll)+'. ':''}${esc(p.name)}</b><small class="mut">${byClass?esc(cn(p.class))+(bn(p.batch_id)?' · 🕐 '+esc(bn(p.batch_id)):''):esc(p.post||'')}</small>${streak[p.id]?`<small class="stk">🔴 ${streak[p.id]} din se absent</small>`:''}${feeLine(p)}</div></div><div class="seg">${[['P','✅','Present'],['A','❌','Absent'],['L','🟡','Leave']].map(([s,i,l])=>`<label class="sg ${s}"><input type="radio" name="r_${p.id}" value="${s}" ${(cur[p.id]||'P')===s?'checked':''}><span>${i} ${l}</span></label>`).join('')}</div></div>`).join('')||'<p class="mut">Is chunav me koi nahi hai.</p>';
   const cnt=()=>{const c={P:0,A:0,L:0};(people||[]).forEach(p=>{const r=document.querySelector(`input[name="r_${p.id}"]:checked`);if(r)c[r.value]++});$('cP').textContent=c.P;$('cA').textContent=c.A;$('cL').textContent=c.L;$('cT').textContent=(people||[]).length};
   $('lst').onchange=cnt;cnt();
   $('allp').onclick=()=>{(people||[]).forEach(p=>{const r=document.querySelector(`input[name="r_${p.id}"][value="P"]`);if(r)r.checked=true});cnt()};
@@ -2431,6 +2436,9 @@ Topper|टॉपर|Topper
 Rank {} / {}|रैंक {} / {}|Rank {} / {}
 Pic|फोटो|Pic
 Photo|फोटो|Photo
+Is list ka kul baki|इस सूची की कुल बाकी|Total due of this list
+({} bachhe)|({} बच्चे)|({} students)
+Family baki {}|परिवार की बाकी {}|Family due {}
 `;
 const I18=(()=>{
  const ex=new Map(),core=new Map(),tp=[],cr=x=>x.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}]+$/u,'');
