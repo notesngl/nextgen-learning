@@ -144,6 +144,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);fon
 .bdy.tmo{padding:10px 0 6px}.bdy.tmo .bh,.bdy.tmo #bdl{display:none}.btl{color:#fff;font-weight:700;font-size:13px;margin:6px 0 2px;text-shadow:0 1px 4px rgba(120,0,60,.4)}.bt{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.93);color:#3b0a2a;border-radius:999px;padding:3px 12px 3px 4px;font-weight:700;font-size:13px;margin:3px;cursor:pointer}.bt img,.bt i{width:26px;height:26px;border-radius:50%;object-fit:cover;font-style:normal;display:inline-flex;align-items:center;justify-content:center;background:#FFF3C4;font-size:15px}
 .hbn{background:linear-gradient(90deg,#DC2626,#F59E0B);color:#fff;text-align:center;padding:10px 12px;font-weight:700}.hbn .w>div{padding:2px 0}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}.cw{text-align:center;color:var(--mut);font-size:12px;font-weight:700}#panelView .cd{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 16px var(--f);padding:0;clip-path:none;cursor:pointer;position:relative}#panelView .cd.h{background:var(--red);border-color:var(--red);color:#fff}#panelView .cd.t{outline:2px solid var(--gold)}#panelView .cd.e{visibility:hidden}
+#panelView label[hidden],#panelView [hidden]{display:none!important}
 .card2{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}.stars{color:var(--gold);letter-spacing:2px}
 </style>
 </head>
@@ -249,7 +250,8 @@ async function showExam(code0){
  const run=(ex,c,nm,rl)=>{
   const items=ex.items||[],ANS=items.map(()=>null),L='ABCD',end=Date.now()+(+ex.minutes||30)*60000;let fin=false,tmr;
   window.onbeforeunload=()=>'Exam chal raha hai';
-  B.innerHTML=`<div class="xbar"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(ex.title||'Exam')} · ${esc(ex.subject)}</b><span class="pill" id="xt">--:--</span></div><div class="pgb"><div id="xpb" style="width:0%"></div></div><small class="mut" id="xp">0 / ${items.length} jawab diye</small></div><p class="mut" style="margin:0 0 10px"><small>👤 ${esc(nm)}${rl?' · Roll '+esc(rl):''} · ${esc(cn(ex.class))}</small></p>${items.map((q,i)=>`<div class="xq"><div class="xqh"><span class="xn">${i+1}</span><b>${esc(q.q)}</b></div>${(q.o||[]).map((o,j)=>`<label class="xo"><input type="radio" name="q${i}" value="${j}"><span class="xl">${L[j]}</span><span>${esc(o)}</span></label>`).join('')}</div>`).join('')}<button class="bigb" id="xs">✅ Exam jama karein</button><p class="msg" id="xm" style="text-align:center"></p>`;
+  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const order=items.map((_,i)=>i),ops=items.map(q=>(q.o||[]).map((_,j)=>j));if(ex.shuffle){sh(order);ops.forEach(o=>sh(o))}
+  B.innerHTML=`<div class="xbar"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(ex.title||'Exam')} · ${esc(ex.subject)}</b><span class="pill" id="xt">--:--</span></div><div class="pgb"><div id="xpb" style="width:0%"></div></div><small class="mut" id="xp">0 / ${items.length} jawab diye</small></div><p class="mut" style="margin:0 0 10px"><small>👤 ${esc(nm)}${rl?' · Roll '+esc(rl):''} · ${esc(cn(ex.class))}</small></p>${(+ex.neg>0||ex.pass)?`<p class="mut" style="margin:0 0 10px"><small>${+ex.neg>0?'⚠️ Galat jawab par '+ex.neg+' number kategi. ':''}${ex.pass?'Pass hone ke liye '+ex.pass+'% chahiye.':''}</small></p>`:''}${order.map((i,k)=>{const q=items[i];return `<div class="xq"><div class="xqh"><span class="xn">${k+1}</span><b>${esc(q.q)}</b></div>${ops[i].map((oi,j)=>`<label class="xo"><input type="radio" name="q${i}" value="${oi}"><span class="xl">${L[j]}</span><span>${esc((q.o||[])[oi])}</span></label>`).join('')}</div>`}).join('')}<button class="bigb" id="xs">✅ Exam jama karein</button><p class="msg" id="xm" style="text-align:center"></p>`;
   B.onchange=e=>{const m=e.target.name&&e.target.name.match(/^q(\d+)$/);if(m){ANS[+m[1]]=+e.target.value;const k=ANS.filter(x=>x!==null).length;$('xp').textContent=k+' / '+items.length+' jawab diye';$('xpb').style.width=(k*100/items.length)+'%';e.target.closest('.xq').querySelectorAll('.xo').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked))}};
   const tick=()=>{const left=Math.max(0,Math.round((end-Date.now())/1000));$('xt').textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0&&!fin)submit(true)};
   tick();tmr=setInterval(tick,1000);
@@ -261,10 +263,10 @@ async function showExam(code0){
    window.onbeforeunload=null;
    if(error||!r||r.error){fin=false;$('xs').disabled=false;const k=r&&r.error;$('xm').className='msg';$('xm').textContent=k==='dup'?'Is naam aur roll se exam pehle de diya ja chuka hai.':k==='closed'?'Exam band ho chuka hai.':'Jama nahi hua, internet check karke dobara dabayein.';if(k)clearInterval(tmr);return}
    B.onchange=null;const pct=Math.round(r.score*100/r.total),msg=pct>=80?'Shabash! 🌟':pct>=50?'Achha prayas! 👍':'Aur mehnat karein 💪';
-   B.innerHTML=`<div class="hx"><div class="em">${pct>=80?'🏆':pct>=50?'🎉':'💪'}</div><h2>${msg}</h2><p>${esc(nm)}</p></div><div class="fc" style="text-align:center"><div class="ring" style="--p:${pct}"><div><b>${r.score}/${r.total}</b><small class="mut">${pct}%</small></div></div>${r.max>r.total?`<p>Kul number: <b>${r.marks} / ${r.max}</b></p>`:''}<p class="ok">✅ Aapka result save ho gaya hai.</p><p><button class="g" id="rs_p">📸 Result Pic (Share)</button> <button class="g" id="rs_d">⬇️ Pic Download</button></p></div>`
-   +(r.review?`<h3 style="margin:18px 0 8px">Jawab dekhein</h3>${items.map((q,i)=>{const rv=r.review[i]||{},ok=rv.y===rv.c;return `<div class="xq rv ${ok?'ok':'no'}"><div class="xqh"><span class="xn">${i+1}</span><b>${esc(q.q)}</b></div><p style="margin:4px 0">${ok?'✅':'❌'} Aapka jawab: ${rv.y===null||rv.y===undefined?'chhoda':'('+L[rv.y]+') '+esc((q.o||[])[rv.y])}</p>${ok?'':`<p style="margin:0;color:#16A34A;font-weight:700">Sahi jawab: (${L[rv.c]}) ${esc((q.o||[])[rv.c])}</p>`}</div>`}).join('')}`:'')+home;
+   B.innerHTML=`<div class="hx"><div class="em">${pct>=80?'🏆':pct>=50?'🎉':'💪'}</div><h2>${msg}</h2><p>${esc(nm)}</p></div><div class="fc" style="text-align:center"><div class="ring" style="--p:${pct}"><div><b>${r.score}/${r.total}</b><small class="mut">${pct}%</small></div></div>${r.max>r.total?`<p>Kul number: <b>${r.marks} / ${r.max}</b></p>`:''}<p><b style="font-size:22px;color:${r.pass?'#16A34A':'#DC2626'}">${r.pass?'✅ Pass':'❌ Fail'}</b><br><small class="mut">Pass ke liye ${r.passpct}% chahiye${r.neg>0?' · Sahi '+r.cor+' · Galat '+r.wr+' (−'+r.neg+' har galat par)':''}</small></p><p class="ok">✅ Aapka result save ho gaya hai.</p><p><button class="g" id="rs_p">📸 Result Pic (Share)</button> <button class="g" id="rs_d">⬇️ Pic Download</button></p></div>`
+   +(r.review?`<h3 style="margin:18px 0 8px">Jawab dekhein</h3>${items.map((q,i)=>{const rv=r.review[i]||{},ok=rv.y===rv.c;return `<div class="xq rv ${ok?'ok':'no'}"><div class="xqh"><span class="xn">${i+1}</span><b>${esc(q.q)}</b></div><p style="margin:4px 0">${ok?'✅':'❌'} Aapka jawab: ${rv.y===null||rv.y===undefined?'chhoda':(ex.shuffle?'':'('+L[rv.y]+') ')+esc((q.o||[])[rv.y])}</p>${ok?'':`<p style="margin:0;color:#16A34A;font-weight:700">Sahi jawab: ${ex.shuffle?'':'('+L[rv.c]+') '}${esc((q.o||[])[rv.c])}</p>`}</div>`}).join('')}`:'')+home;
    $('exhome').onclick=goHome;window.scrollTo(0,0);
-   const mine=async dl=>{try{const bl=await resultCardBlob({name:nm,cls:ex.class,roll:rl,photo:null,title:ex.title,subject:ex.subject,date:'',score:r.score,total:r.total});await picOut(bl,'Result-'+String(nm).replace(/\s+/g,'-')+'.png','',dl)}catch(e){alert('Pic nahi ban payi: '+e.message)}};
+   const mine=async dl=>{try{const bl=await resultCardBlob({name:nm,cls:ex.class,roll:rl,photo:null,title:ex.title,subject:ex.subject,date:'',score:r.score,total:r.total,pass:r.pass});await picOut(bl,'Result-'+String(nm).replace(/\s+/g,'-')+'.png','',dl)}catch(e){alert('Pic nahi ban payi: '+e.message)}};
    $('rs_p').onclick=()=>mine(false);$('rs_d').onclick=()=>mine(true);
   };
   $('xs').onclick=()=>submit(false);
@@ -296,11 +298,11 @@ async function showResult(){
  };
  const show=d=>{
   B.innerHTML=`<div class="ph"><div class="pha">${d.photo?`<img src="${esc(d.photo)}" alt="">`:`<span>${esc((d.name||'?').charAt(0).toUpperCase())}</span>`}</div><div class="phi"><h2>${esc(d.name)}</h2><div><span class="pill">${esc(cn(d.class))}</span>${d.roll?`<span class="pill">Roll ${esc(d.roll)}</span>`:''}</div></div></div>`
-  +((d.exams||[]).length?d.exams.map((e,i)=>{const pct=Math.round(e.score*100/e.total);return `<div class="kc"><b style="font-size:19px">${esc(e.subject)}${e.title?' · '+esc(e.title):''}</b><br><small class="mut">${fmt(e.d)}</small><div class="ring" style="--p:${pct}"><div><b>${e.score}/${e.total}</b><small class="mut">${pct}%</small></div></div><p style="text-align:center;margin:4px 0">🏅 Rank ${e.rank} / ${e.n} · Class average ${e.avg} · Topper ${e.top}</p><p style="text-align:center"><button class="g" data-rp="${i}">📸 Result Pic (Share)</button> <button class="g" data-rd="${i}">⬇️ Pic Download</button></p></div>`}).join(''):'<div class="kc"><p class="mut" style="text-align:center">Is date par is class ka aapka result nahi mila</p></div>')
+  +((d.exams||[]).length?d.exams.map((e,i)=>{const pct=Math.round(e.score*100/e.total);return `<div class="kc"><b style="font-size:19px">${esc(e.subject)}${e.title?' · '+esc(e.title):''}</b><br><small class="mut">${fmt(e.d)}</small><div class="ring" style="--p:${pct}"><div><b>${e.score}/${e.total}</b><small class="mut">${pct}%</small></div></div><p style="text-align:center;margin:4px 0"><b style="color:${pct>=(e.pp||33)?'#16A34A':'#DC2626'}">${pct>=(e.pp||33)?'✅ Pass':'❌ Fail'}</b></p><p style="text-align:center;margin:4px 0">🏅 Rank ${e.rank} / ${e.n} · Class average ${e.avg} · Topper ${e.top}</p><p style="text-align:center"><button class="g" data-rp="${i}">📸 Result Pic (Share)</button> <button class="g" data-rd="${i}">⬇️ Pic Download</button></p></div>`}).join(''):'<div class="kc"><p class="mut" style="text-align:center">Is date par is class ka aapka result nahi mila</p></div>')
   +`<p style="text-align:center"><button class="g" id="rs_again">Dobara dekhein</button></p>`+home;
   $('rs_again').onclick=entry;$('rshome').onclick=goHome;window.scrollTo(0,0);
   B.onclick=async e=>{const b=e.target.closest('[data-rp],[data-rd]');if(!b)return;const dl=b.dataset.rd!==undefined,e2=d.exams[+(dl?b.dataset.rd:b.dataset.rp)];
-   try{const bl=await resultCardBlob({name:d.name,cls:d.class,roll:d.roll,photo:d.photo,title:e2.title,subject:e2.subject,date:String(e2.d).split('-').reverse().join('-'),score:e2.score,total:e2.total,rank:e2.rank,n:e2.n,avg:e2.avg,top:e2.top});await picOut(bl,'Result-'+String(d.name).replace(/\s+/g,'-')+'.png','',dl)}catch(er){alert('Pic nahi ban payi: '+er.message)}};
+   try{const bl=await resultCardBlob({name:d.name,cls:d.class,roll:d.roll,photo:d.photo,title:e2.title,subject:e2.subject,date:String(e2.d).split('-').reverse().join('-'),score:e2.score,total:e2.total,rank:e2.rank,n:e2.n,avg:e2.avg,top:e2.top,pass:e2.score*100/e2.total>=(e2.pp||33)});await picOut(bl,'Result-'+String(d.name).replace(/\s+/g,'-')+'.png','',dl)}catch(er){alert('Pic nahi ban payi: '+er.message)}};
  };
  entry();
 }
@@ -751,39 +753,10 @@ const PL={
  en:{n:'Name',r:'Roll No.',c:'Class',s:'Subject',d:'Date',t:'Time',m:'Max marks',min:'min',ins:'Instructions: All questions are compulsory. Choose the correct option.',key:'Answer Key',ex:'Exam'},
  hg:{n:'Naam',r:'Roll No.',c:'Class',s:'Subject',d:'Date',t:'Samay',m:'Poornank',min:'minute',ins:'Nirdesh: Sabhi prashn anivarya hain. Sahi option chunein.',key:'Answer Key',ex:'Exam'}};
 function paperHTML(x){
- const P=PL[x.lang]||PL.hg,mk=x.items.length*(+x.marks||1);
- return `<div style="max-width:760px;margin:0 auto;padding:18px;font:16px/1.6 'Noto Sans Devanagari',sans-serif"><h2 style="text-align:center;margin:0">${esc(v('school_name'))}</h2><p style="text-align:center;margin:2px 0 10px"><b>${esc(x.title||P.ex)}</b></p><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px"><span>${P.c}: ${esc(cn(x.class))}</span><span>${P.s}: ${esc(x.subject)}</span><span>${P.d}: ${esc(x.exam_date)}</span><span>${P.t}: ${esc(x.minutes)} ${P.min}</span><span>${P.m}: ${mk}</span></div><p style="margin:10px 0">${P.n}: ______________________ &nbsp; ${P.r}: ______</p><p style="border-top:1px solid #000;border-bottom:1px solid #000;padding:6px 0"><small>${P.ins}</small></p><ol style="padding-left:22px">${x.items.map(q=>`<li style="margin-bottom:12px"><div>${esc(q.q)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:4px">${q.o.map((o,i)=>`<span>(${'ABCD'[i]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol><div id="akey" hidden style="page-break-before:always"><h3>${P.key}</h3><p>${x.items.map((q,i)=>`${i+1}-${'ABCD'[q.a]}`).join(' &nbsp; ')}</p></div></div>`;
-}
-document.addEventListener('click',e=>{const mn=$('pmenu');if(mn&&!mn.hidden&&!e.target.closest('#pmenu,#pdots'))mn.hidden=true});
-async function idCard(p){
- await (document.fonts&&document.fonts.ready);
- const W=856,H=540,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- const FF=(w,z)=>`${w} ${z}px Rajdhani,'Noto Sans Devanagari',sans-serif`;
- const load=src=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
- const [logo,ph]=await Promise.all([load('logo.png'),p.photo_url?load(p.photo_url):Promise.resolve(null)]);
- const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
- const draw=usePh=>{
-  x.clearRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#1E3A8A');g.addColorStop(1,'#1D4ED8');x.fillStyle=g;x.fillRect(0,0,W,120);
-  if(logo)x.drawImage(logo,24,16,88,88);
-  x.fillStyle='#fff';x.font=FF(800,44);x.fillText(v('school_name'),128,62);x.font=FF(500,22);x.fillText(v('address'),128,96);
-  x.save();rr(40,150,220,270,18);x.clip();
-  if(usePh&&ph){const s=Math.max(220/ph.width,270/ph.height),w=ph.width*s,h=ph.height*s;x.drawImage(ph,40+(220-w)/2,150+(270-h)/2,w,h)}
-  else{x.fillStyle='#E8F0FF';x.fillRect(40,150,220,270);x.fillStyle='#1D4ED8';x.font=FF(800,120);x.textAlign='center';x.fillText((p.name||'?').trim().charAt(0).toUpperCase(),150,320);x.textAlign='left'}
-  x.restore();x.strokeStyle='#1D4ED8';x.lineWidth=5;rr(40,150,220,270,18);x.stroke();
-  let fz=46;x.font=FF(800,fz);while(x.measureText(p.name||'').width>520&&fz>24){fz-=2;x.font=FF(800,fz)}
-  x.fillStyle='#0B1B3F';x.fillText(p.name||'',300,195);
-  const rows=[['Class',cn(p.class)],['Roll No',p.roll||'-'],['Parent',p.father_name||'-'],['Mobile',p.phone||'-'],['DOB',p.dob?fmt(p.dob):'-']];
-  rows.forEach(([l,val],i)=>{const y=250+i*46;x.fillStyle='#566690';x.font=FF(600,22);x.fillText(l,300,y);x.fillStyle='#0B1B3F';x.font=FF(700,28);x.fillText(String(val).slice(0,28),440,y)});
-  x.fillStyle='#E8F0FF';x.fillRect(0,462,W,78);x.fillStyle='#1E3A8A';x.font=FF(800,26);x.fillText('STUDENT ID CARD',40,512);
-  x.font=FF(600,24);x.textAlign='right';x.fillText(v('phone'),W-40,512);x.textAlign='left';
- };
- let url;draw(true);try{url=c.toDataURL('image/png')}catch(e){draw(false);url=c.toDataURL('image/png')}
- let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
- pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px;flex-wrap:wrap"><button id="pv_d">⬇️ Download</button><button id="pv_p">🖨️ Print</button><button id="pv_c">Band karein</button></div><img class="idc" src="${url}" alt="ID card">`;
- pv.hidden=false;
- $('pv_d').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='ID-'+String(p.name||'student').replace(/\s+/g,'-')+'.png';a.click()};
- $('pv_p').onclick=()=>window.print();$('pv_c').onclick=()=>{pv.hidden=true};
+ const P=PL[x.lang]||PL.hg,sub=x.etype==='sub',mpq=+x.marks||1,mk=x.items.length*mpq,pp=x.pass_pct||33,neg=+x.neg||0,ln=+x.lines||3;
+ const T2=({hi:{pm:'उत्तीर्ण अंक',ng:'गलत उत्तर पर {n} अंक कटेंगे',wd:'शब्द',ins:'निर्देश: सभी प्रश्न अनिवार्य हैं। उत्तर दिए गए स्थान में लिखें।'},en:{pm:'Pass marks',ng:'Negative marking: −{n} for each wrong answer',wd:'words',ins:'Instructions: All questions are compulsory. Write your answers in the space given.'},hg:{pm:'Pass marks',ng:'Galat jawab par {n} number katenge',wd:'words',ins:'Nirdesh: Sabhi prashn anivarya hain. Uttar diye gaye sthan me likhein.'}})[x.lang]||{pm:'Pass marks',ng:'Galat jawab par {n} number katenge',wd:'words',ins:'Nirdesh: Sabhi prashn anivarya hain. Uttar diye gaye sthan me likhein.'};
+ const ins=x.instr?esc(x.instr).replace(/\n/g,'<br>'):(sub?T2.ins:P.ins);
+ return `<div style="max-width:760px;margin:0 auto;padding:18px;font:16px/1.6 'Noto Sans Devanagari',sans-serif"><h2 style="text-align:center;margin:0">${esc(v('school_name'))}</h2><p style="text-align:center;margin:2px 0 10px"><b>${esc(x.title||P.ex)}</b></p><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px"><span>${P.c}: ${esc(cn(x.class))}</span><span>${P.s}: ${esc(x.subject)}</span><span>${P.d}: ${esc(x.exam_date)}</span><span>${P.t}: ${esc(x.minutes)} ${P.min}</span><span>${P.m}: ${+mk.toFixed(2)}</span><span>${T2.pm}: ${Math.ceil(mk*pp/100)}</span></div><p style="margin:10px 0">${P.n}: ______________________ &nbsp; ${P.r}: ______</p><p style="border-top:1px solid #000;border-bottom:1px solid #000;padding:6px 0"><small>${ins}${neg>0&&!sub?'<br>⚠️ '+T2.ng.replace('{n}',neg):''}</small></p><ol style="padding-left:22px">${x.items.map(q=>sub?`<li style="margin-bottom:16px;page-break-inside:avoid"><div>${esc(q.q)} <small>[${+mpq.toFixed(2)}]</small>${x.wordlim?` <small>(${esc(x.wordlim)} ${T2.wd})</small>`:''}</div>${Array.from({length:ln},()=>'<div style="border-bottom:1px solid #444;height:34px"></div>').join('')}</li>`:`<li style="margin-bottom:12px"><div>${esc(q.q)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:4px">${q.o.map((o,i)=>`<span>(${'ABCD'[i]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol>${sub?'':`<div id="akey" hidden style="page-break-before:always"><h3>${P.key}</h3><p>${x.items.map((q,i)=>`${i+1}-${'ABCD'[q.a]}`).join(' &nbsp; ')}</p></div>`}</div>`;
 }
 function showPaper(x){
  let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
@@ -813,10 +786,19 @@ async function examTab(){
  if(error){$('pmain').innerHTML='<p class="msg">'+esc(error.message)+'</p><p class="mut">update13.sql Run karein.</p>';return}
  const ex=data||[],RC={};(rs.data||[]).forEach(r=>{RC[r.exam_id]=(RC[r.exam_id]||0)+1});
  const link=x=>location.origin+location.pathname+'#exam='+x.code;
- $('pmain').innerHTML=`<div id="xw"><p><button id="xn">+ Exam lena hai</button></p><div id="xf"></div><p><b>Exams</b></p>${ex.length?ex.map(x=>`<div class="card2"><b>${esc(cn(x.class))} · ${esc(x.subject)}</b><br><small class="mut">${esc(x.title||'')} ${fmt(x.exam_date)} · ${x.items.length} MCQ · ${esc(x.minutes)} min</small><br>${x.code?`<span class="pill">Exam No: <b>${esc(x.code)}</b></span>`:''}<span class="pill" style="color:${x.is_open?'var(--neon)':'var(--red)'}">${x.is_open?'● Chalu':'● Band'}</span><div class="pact" style="margin-top:8px"><button data-t="${x.id}">${x.is_open?'⏹ Band karein':'▶ Chalu karein'}</button><button class="g" data-sh="${x.id}">📤 Share</button><button class="g" data-r="${x.id}">📊 Results (${RC[x.id]||0})</button><button class="g" data-o="${x.id}">📄 Paper</button><button class="g" data-sa="${x.id}">Jawab dikhana: ${x.show_answers===false?'Nahi':'Haan'}</button><button class="r" data-d="${x.id}">Delete</button></div><div id="xr_${x.id}"></div></div>`).join(''):'<p class="mut">Abhi koi exam nahi.</p>'}</div>`;
+ $('pmain').innerHTML=`<div id="xw"><p><button id="xn">+ Exam lena hai</button></p><div id="xf"></div><p><b>Exams</b></p>${ex.length?ex.map(x=>`<div class="card2"><b>${esc(cn(x.class))} · ${esc(x.subject)}</b><br><small class="mut">${esc(x.title||'')} ${fmt(x.exam_date)} · ${x.items.length} ${x.etype==='sub'?'sawal':'MCQ'} · ${esc(x.minutes)} min</small><br><span class="pill">${x.etype==='sub'?'✍️ Subjective':'🔘 MCQ'}</span><span class="pill">Pass ${x.pass_pct||33}%</span>${+x.neg>0?`<span class="pill">Negative −${x.neg}</span>`:''}${x.etype==='sub'?'':`${x.code?`<span class="pill">Exam No: <b>${esc(x.code)}</b></span>`:''}<span class="pill" style="color:${x.is_open?'var(--neon)':'var(--red)'}">${x.is_open?'● Chalu':'● Band'}</span>`}<div class="pact" style="margin-top:8px">${x.etype==='sub'?'':`<button data-t="${x.id}">${x.is_open?'⏹ Band karein':'▶ Chalu karein'}</button><button class="g" data-sh="${x.id}">📤 Share</button>`}<button class="g" data-r="${x.id}">📊 Results (${RC[x.id]||0})</button><button class="g" data-o="${x.id}">📄 Paper</button><button class="g" data-mm="${x.id}">📝 Marks daalein</button>${x.etype==='sub'?'':`<button class="g" data-sa="${x.id}">Jawab dikhana: ${x.show_answers===false?'Nahi':'Haan'}</button>`}<button class="r" data-d="${x.id}">Delete</button></div><div id="xr_${x.id}"></div></div>`).join(''):'<p class="mut">Abhi koi exam nahi.</p>'}</div>`;
  $('xw').onclick=async e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset,X=id=>ex.find(x=>x.id===id);
   if(d.o)showPaper(X(d.o));
+  if(d.mm){const x=X(d.mm),el=$('xr_'+d.mm);if(el.dataset.mm){el.innerHTML='';el.dataset.mm='';return}el.dataset.mm='1';
+   const {data:S}=await sb.from('students').select('id,name,roll,class').eq('class',x.class).eq('status','active').order('roll',{nullsFirst:false}).order('name');
+   const mx=+(x.items.length*(+x.marks||1)).toFixed(2);
+   el.innerHTML=`<div class="card2"><b>📝 Marks daalein (kul ${mx})</b><div class="f"><label>Bachha<select id="mm_s">${(S||[]).map(s=>`<option value="${s.id}">${s.roll?esc(s.roll)+'. ':''}${esc(s.name)}</option>`).join('')}</select></label><label>Mile hue number (${mx} me se)<input id="mm_a" type="number" step="0.25" min="0" max="${mx}"></label></div><button id="mm_b">Save</button> <span id="mm_m" class="msg"></span></div>`;
+   $('mm_b').onclick=async()=>{const a=+$('mm_a').value;if($('mm_a').value===''||a<0||a>mx){$('mm_m').className='msg';$('mm_m').textContent='Sahi number daalein (0 se '+mx+')';return}
+    const st=(S||[]).find(z=>z.id===$('mm_s').value);if(!st)return;
+    const {error}=await sb.from('exam_results').insert({exam_id:x.id,student_id:st.id,name:st.name,roll:st.roll!=null?String(st.roll):null,score:+(a/(+x.marks||1)).toFixed(2),total:x.items.length});
+    if(error){$('mm_m').className='msg';$('mm_m').textContent=error.code==='23505'?'Is bachhe ka number pehle se hai':error.message;return}
+    $('mm_m').className='ok';$('mm_m').textContent='Save ho gaya ✓ ('+st.name+')'}}
   if(d.t){const x=X(d.t),{error}=await sb.from('exams').update({is_open:!x.is_open}).eq('id',x.id);if(error)alert(error.message);else examTab()}
   if(d.sa){const x=X(d.sa),{error}=await sb.from('exams').update({show_answers:x.show_answers===false}).eq('id',x.id);if(error)alert(error.message);else examTab()}
   if(d.sh){const x=X(d.sh),txt=`Exam: ${x.title||'Exam'} (${cn(x.class)} ${x.subject})\nExam number: ${x.code}\nPhone me ye link kholein aur exam dein: ${link(x)}`;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
@@ -827,14 +809,23 @@ async function examTab(){
    const {data:R,error}=await sb.from('exam_results').select('*').eq('exam_id',d.r).order('score',{ascending:false}).order('submitted_at');
    if(error){el.innerHTML='<p class="msg">'+esc(error.message)+'</p>';return}
    const x=X(d.r),n=(R||[]).length,avg=n?R.reduce((a,r)=>a+r.score,0)/n:0;
-   el.innerHTML=n?`<p class="mut"><small>${n} bachhon ne diya · Average: ${avg.toFixed(1)} / ${x.items.length}</small></p><table><tr><th>#</th><th>Naam</th><th>Number</th><th></th></tr>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}${r.roll?` <small class="mut">Roll ${esc(r.roll)}</small>`:''}<br><small class="mut">${fmt(r.submitted_at)}</small></td><td><b>${r.score}/${r.total}</b> <small class="mut">(${Math.round(r.score*100/r.total)}%)</small></td><td><button class="r" data-rd="${r.id}" data-rx="${d.r}">✕</button></td></tr>`).join('')}</table>`:'<p class="mut">Abhi kisi ne exam nahi diya.</p>';
+   el.innerHTML=n?`<p class="mut"><small>${n} bachhon ne diya · Average: ${avg.toFixed(1)} / ${x.items.length}</small></p><table><tr><th>#</th><th>Naam</th><th>Number</th><th></th></tr>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}${r.roll?` <small class="mut">Roll ${esc(r.roll)}</small>`:''}<br><small class="mut">${fmt(r.submitted_at)}</small></td><td><b>${r.score}/${r.total}</b> <small class="mut">(${Math.round(r.score*100/r.total)}%) ${r.score*100/r.total>=(x.pass_pct||33)?'✅':'❌'}</small></td><td><button class="r" data-rd="${r.id}" data-rx="${d.r}">✕</button></td></tr>`).join('')}</table>`:'<p class="mut">Abhi kisi ne exam nahi diya.</p>';
   }
  };
  $('xn').onclick=()=>{
-  $('xf').innerHTML=`<div class="card2"><div class="f"><label>Class<select id="x_c">${CONFIG.classes.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label><label>Subject<input id="x_s" placeholder="Jaise: Maths"></label><label>Exam ka naam<input id="x_t" placeholder="Unit Test 1"></label><label>Date<input id="x_d" type="date" value="${today()}"></label><label>Time (minute)<input id="x_m" type="number" value="30"></label><label>Har question ke number<input id="x_k" type="number" value="1"></label><label>Paper ki bhasha<select id="x_l"><option value="hi">Hindi</option><option value="en">English</option><option value="hg">Hinglish</option></select></label></div><button id="x_go">Aage badhein</button> <span id="x_e" class="msg"></span></div>`;
+  $('xf').innerHTML=`<div class="card2"><div class="f"><label>Class<select id="x_c">${CONFIG.classes.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label><label>Subject<input id="x_s" placeholder="Jaise: Maths"></label><label>Exam ka naam<input id="x_t" placeholder="Unit Test 1"></label><label>Date<input id="x_d" type="date" value="${today()}"></label><label>Time (minute)<input id="x_m" type="number" value="30"></label><label>Har question ke number<input id="x_k" type="number" value="1"></label><label>Paper ki bhasha<select id="x_l"><option value="hi">Hindi</option><option value="en">English</option><option value="hg">Hinglish</option></select></label><label>Exam ka type<select id="x_ty"><option value="mcq">MCQ (online + paper)</option><option value="sub">Subjective (likhit, answer ki jagah)</option></select></label><label id="x_ng_l">Galat jawab par number kate (negative marking)<select id="x_ng"><option value="0">Nahi (negative nahi)</option><option value="0.25">¼ number (0.25)</option><option value="0.33">⅓ number (0.33)</option><option value="0.5">½ number (0.5)</option><option value="1">Pura 1 number</option></select></label><label>Pass hone ke liye kam se kam (%)<input id="x_ps" type="number" min="0" max="100" value="33"></label><label id="x_sh_l">Sawal aur option mix (shuffle) karein?<select id="x_sh"><option value="false">Nahi</option><option value="true">Haan</option></select></label><label id="x_ln_l" hidden>Har jawab ke liye lines<select id="x_ln"><option value="2">2 lines (20-30 words)</option><option value="3" selected>3 lines (30-40 words)</option><option value="4">4 lines (40-60 words)</option><option value="6">6 lines (60-80 words)</option><option value="8">8 lines (80-100 words)</option></select></label><label>Instructions (optional)<textarea id="x_in" rows="2"></textarea></label></div><button id="x_go">Aage badhein</button> <span id="x_e" class="msg"></span></div>`;
+  const tg=()=>{const sb2=$('x_ty').value==='sub';$('x_ng_l').hidden=sb2;$('x_sh_l').hidden=sb2;$('x_ln_l').hidden=!sb2};$('x_ty').onchange=tg;tg();
   $('x_go').onclick=()=>{
-   const x={class:$('x_c').value,subject:$('x_s').value.trim(),title:$('x_t').value.trim(),exam_date:$('x_d').value||today(),minutes:+$('x_m').value||30,marks:+$('x_k').value||1,lang:$('x_l').value};
+   const x={class:$('x_c').value,subject:$('x_s').value.trim(),title:$('x_t').value.trim(),exam_date:$('x_d').value||today(),minutes:+$('x_m').value||30,marks:+$('x_k').value||1,lang:$('x_l').value,etype:$('x_ty').value,neg:$('x_ty').value==='mcq'?+$('x_ng').value:0,pass_pct:Math.min(100,Math.max(0,+$('x_ps').value||33)),shuffle:$('x_ty').value==='mcq'&&$('x_sh').value==='true',instr:$('x_in').value.trim()||null,lines:+$('x_ln').value||3,wordlim:({2:'20-30',3:'30-40',4:'40-60',6:'60-80',8:'80-100'})[$('x_ln').value]||''};
    if(!x.subject){$('x_e').textContent='Subject likhein';return}
+   if(x.etype==='sub'){
+    $('xf').innerHTML=`<div class="card2"><p>✍️ <b>${esc(cn(x.class))} · ${esc(x.subject)}</b> ka Subjective paper. Questions likhein: har question nayi line me. Har question ke neeche ${x.lines} lines (${x.wordlim} words) ka answer ki jagah chhodi jayegi.</p><label>Questions<textarea id="x_q" rows="10"></textarea></label><button id="x_sb">Paper banayein</button> <span id="x_e2" class="msg"></span><div id="x_r"></div></div>`;
+    $('x_sb').onclick=()=>{const Ls=$('x_q').value.split('\n').map(l=>l.trim().replace(/^\d+[).\s]+/,'')).filter(Boolean);if(!Ls.length){$('x_e2').className='msg';$('x_e2').textContent='Pehle questions likhein';return}
+     x.items=Ls.map(q=>({q}));$('x_e2').textContent='';
+     $('x_r').innerHTML=`<p class="ok">✅ ${x.items.length} sawal taiyaar hain.</p><button id="x_v">Paper dekhein / Print</button> <button id="x_sv">Save exam</button> <span id="x_e3" class="msg"></span>`;
+     $('x_v').onclick=()=>showPaper(x);
+     $('x_sv').onclick=async()=>{const {error}=await sb.from('exams').insert(x);if(error)$('x_e3').textContent=error.message+' (update20.sql Run karein)';else examTab()}};
+    return}
    $('xf').innerHTML=`<div class="card2"><p>🤖 <b>${esc(cn(x.class))} · ${esc(x.subject)}</b> ka exam. Ab apne questions bhejein: har question nayi line me likhein. Main inhe MCQ me badal dunga.</p><label>Questions<textarea id="x_q" rows="10"></textarea></label><label>Kul MCQ (khali chhodein = jitne aapne bheje)<input id="x_n" type="number"></label><button id="x_ai">AI se MCQ banayein</button> <span id="x_e2" class="msg"></span><details style="margin-top:10px"><summary><b>Bina AI ke (khud MCQ likhein)</b></summary><p class="mut"><small>Har MCQ ke beech ek khali line chhodein:<br>2+2 kitna hota hai?<br>A) 3<br>B) 4<br>C) 5<br>D) 6<br>Answer: B</small></p><button class="g" id="x_my">Mere likhe MCQ se paper banayein</button></details><div id="x_r"></div></div>`;
    const done=items=>{x.items=items;$('x_e2').textContent='';
     $('x_r').innerHTML=`<p class="ok">✅ ${x.items.length} MCQ taiyaar hain.</p><button id="x_v">Paper dekhein / Print</button> <button id="x_sv">Save exam</button> <span id="x_e3" class="msg"></span>`;
@@ -891,7 +882,7 @@ async function examresTab(){
   const n=(R||[]).length,tot=x.items.length;
   if(!n){$('er_o').innerHTML='<p class="mut">Abhi kisi ne ye exam nahi diya.</p>';return}
   const avg=R.reduce((a,r)=>a+r.score,0)/n,hi=R[0].score,lo=R[n-1].score;
-  $('er_o').innerHTML=`<div class="rg"><div class="rc"><small>Bachhon ne diya</small><b>${n}</b></div><div class="rc"><small>Average</small><b>${avg.toFixed(1)}/${tot}</b></div><div class="rc"><small>Sabse zyada</small><b style="color:var(--neon)">${hi}/${tot}</b></div><div class="rc"><small>Sabse kam</small><b style="color:var(--red)">${lo}/${tot}</b></div></div><p><button class="g" id="er_p">🖨️ Print / PDF</button> <button class="g" id="er_s">🖼️ Result Pic (Share)</button> <button class="g" id="er_d">⬇️ Pic Download</button></p><div class="wrap"><table><tr><th>Rank</th><th>Naam</th><th>Number</th><th></th></tr>${R.map((r,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${esc(r.name)}${r.roll?` <small class="mut">Roll ${esc(r.roll)}</small>`:''}<br><small class="mut">${fmt(r.submitted_at)}</small></td><td><b>${r.score}/${r.total}</b><br><small class="mut">${Math.round(r.score*100/r.total)}%${x.marks>1?' · '+r.score*x.marks+' number':''}</small></td><td><button class="g" data-rp="${r.id}">🖼️</button> <button class="r" data-rd="${r.id}">✕</button></td></tr>`).join('')}</table></div>`;
+  $('er_o').innerHTML=`<div class="rg"><div class="rc"><small>Bachhon ne diya</small><b>${n}</b></div><div class="rc"><small>Average</small><b>${avg.toFixed(1)}/${tot}</b></div><div class="rc"><small>Sabse zyada</small><b style="color:var(--neon)">${hi}/${tot}</b></div><div class="rc"><small>Sabse kam</small><b style="color:var(--red)">${lo}/${tot}</b></div></div><p class="mut">✅ Pass: <b>${R.filter(r=>r.score*100/r.total>=(x.pass_pct||33)).length}</b> · ❌ Fail: <b>${R.filter(r=>r.score*100/r.total<(x.pass_pct||33)).length}</b> · Pass marks ${x.pass_pct||33}%</p><p><button class="g" id="er_p">🖨️ Print / PDF</button> <button class="g" id="er_s">🖼️ Result Pic (Share)</button> <button class="g" id="er_d">⬇️ Pic Download</button></p><div class="wrap"><table><tr><th>Rank</th><th>Naam</th><th>Number</th><th></th></tr>${R.map((r,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${esc(r.name)}${r.roll?` <small class="mut">Roll ${esc(r.roll)}</small>`:''}<br><small class="mut">${fmt(r.submitted_at)}</small></td><td><b>${r.score}/${r.total}</b><br><small class="mut">${Math.round(r.score*100/r.total)}%${x.marks>1?' · '+(+(r.score*x.marks).toFixed(2))+' number':''} · ${r.score*100/r.total>=(x.pass_pct||33)?'✅ Pass':'❌ Fail'}</small></td><td><button class="g" data-rp="${r.id}">🖼️</button> <button class="r" data-rd="${r.id}">✕</button></td></tr>`).join('')}</table></div>`;
   $('er_p').onclick=()=>{let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
    pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px"><button id="pv_p">🖨️ Print / PDF</button><button id="pv_c">Band karein</button></div><div style="max-width:760px;margin:0 auto;padding:18px;font:16px/1.5 sans-serif"><h2 style="text-align:center;margin:0">${esc(v('school_name'))}</h2><p style="text-align:center"><b>Result: ${esc(x.title||'Exam')}</b><br>${esc(cn(x.class))} · ${esc(x.subject)} · ${fmt(x.exam_date)}</p><table style="width:100%;border-collapse:collapse" border="1" cellpadding="6"><tr><th>Rank</th><th>Naam</th><th>Roll</th><th>Number</th><th>%</th></tr>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.roll||'')}</td><td>${r.score}/${r.total}</td><td>${Math.round(r.score*100/r.total)}%</td></tr>`).join('')}</table></div>`;
    pv.hidden=false;$('pv_p').onclick=()=>window.print();$('pv_c').onclick=()=>{pv.hidden=true}};
@@ -899,7 +890,7 @@ async function examresTab(){
   $('er_s').onclick=()=>rsh($('er_s'),false);$('er_d').onclick=()=>rsh($('er_d'),true);
   $('er_o').onclick=async e=>{const rpb=e.target.closest('[data-rp]');
    if(rpb){const r=R.find(y=>y.id===rpb.dataset.rp);rpb.disabled=true;try{let stu=null;if(/^\d+$/.test(String(r.roll||''))){const {data:sd}=await sb.from('students').select('name,class,roll,photo_url,phone').eq('roll',+r.roll).limit(1);stu=sd&&sd[0]}
-    const rank=1+R.filter(z=>z.score>r.score).length,bl=await resultCardBlob({name:r.name,cls:x.class,roll:r.roll,photo:stu&&stu.photo_url,title:x.title,subject:x.subject,date:x.exam_date?String(x.exam_date).split('-').reverse().join('-'):'',score:r.score,total:r.total,rank,n,avg:+avg.toFixed(1),top:hi});
+    const rank=1+R.filter(z=>z.score>r.score).length,bl=await resultCardBlob({name:r.name,cls:x.class,roll:r.roll,photo:stu&&stu.photo_url,title:x.title,subject:x.subject,date:x.exam_date?String(x.exam_date).split('-').reverse().join('-'):'',score:r.score,total:r.total,rank,n,avg:+avg.toFixed(1),top:hi,pass:r.score*100/r.total>=(x.pass_pct||33)});
     await picOut(bl,'Result-'+String(r.name).replace(/\s+/g,'-')+'.png',stu&&stu.phone,false)}catch(er){alert('Pic nahi ban payi: '+er.message)}rpb.disabled=false;return}
    const d=e.target.dataset.rd;if(d&&confirm('Ye result hata dein? (Bachha dobara exam de sakega)')){const {error}=await sb.from('exam_results').delete().eq('id',d);if(error)alert(error.message);else draw()}};
  };
@@ -1051,7 +1042,7 @@ async function picOut(blob,fn,phone,dl){
  pv.hidden=false;$('pv_c').onclick=()=>{pv.hidden=true};
 }
 async function resultSheetBlob(ex,R){
- const rows=R.slice(0,40),logo=await ldImg('logo.png'),W=1080,RH=86,top=500,H=top+rows.length*RH+200,n=R.length,tot=ex.items.length,avg=n?R.reduce((a,r)=>a+r.score,0)/n:0,hi=n?R[0].score:0;
+ const pp=ex.pass_pct||33,rows=R.slice(0,40),logo=await ldImg('logo.png'),W=1080,RH=86,top=500,H=top+rows.length*RH+200,n=R.length,tot=ex.items.length,avg=n?R.reduce((a,r)=>a+r.score,0)/n:0,hi=n?R[0].score:0;
  return canvasBlob(W,H,(x,use)=>{
   x.fillStyle='#F3F7FF';x.fillRect(0,0,W,H);
   const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#4F46E5');g.addColorStop(1,'#7C3AED');x.fillStyle=g;x.fillRect(0,0,W,300);
@@ -1066,7 +1057,7 @@ async function resultSheetBlob(ex,R){
    x.fillStyle=med;x.beginPath();x.arc(100,y+RH/2,28,0,7);x.fill();x.fillStyle=rank<=3?'#fff':'#3730A3';x.font=RF(800,32);x.textAlign='center';x.fillText(String(rank),100,y+RH/2+11);x.textAlign='left';
    let z=38;x.font=RF(700,z);while(x.measureText(r.name||'').width>520&&z>24){z-=2;x.font=RF(700,z)}x.fillStyle='#0B1B3F';x.fillText(r.name||'',160,y+38);
    x.font=RF(500,26);x.fillStyle='#566690';x.fillText(r.roll?'Roll '+r.roll:'',160,y+72);
-   x.textAlign='right';x.font=RF(800,40);x.fillStyle='#4F46E5';x.fillText(r.score+'/'+r.total,860,y+54);x.font=RF(600,32);x.fillStyle='#566690';x.fillText(Math.round(r.score*100/r.total)+'%',1020,y+54);x.textAlign='left';
+   x.textAlign='right';x.font=RF(800,40);x.fillStyle='#4F46E5';x.fillText(r.score+'/'+r.total,860,y+54);x.font=RF(600,32);x.fillStyle=r.score*100/r.total>=pp?'#16A34A':'#DC2626';x.fillText(Math.round(r.score*100/r.total)+'%',1020,y+54);x.textAlign='left';
   });
   x.fillStyle='#0B1B3F';x.font=RF(600,34);x.fillText(v('school_name')+'  ·  '+v('phone'),50,H-70);
  });
@@ -1088,8 +1079,8 @@ async function resultCardBlob(o){
   x.font=RF(700,44);x.fillStyle='#4F46E5';x.fillText((o.subject||'Exam')+(o.title?'  ·  '+o.title:''),540,660);if(o.date){x.font=RF(500,32);x.fillStyle='#566690';x.fillText(o.date,540,708)}
   x.lineWidth=28;x.strokeStyle='#E5E7EB';x.beginPath();x.arc(540,880,125,0,7);x.stroke();x.strokeStyle=col;x.lineCap='round';x.beginPath();x.arc(540,880,125,-Math.PI/2,-Math.PI/2+Math.PI*2*pct/100);x.stroke();x.lineCap='butt';
   x.fillStyle='#0B1B3F';x.font=RF(800,72);x.fillText(o.score+'/'+o.total,540,895);x.font=RF(600,34);x.fillStyle='#566690';x.fillText(pct+'%',540,940);
-  const ch=[];if(o.rank)ch.push(['Rank',o.rank+'/'+o.n]);if(o.avg!=null)ch.push(['Class average',o.avg]);if(o.top!=null)ch.push(['Topper',o.top]);
-  ch.forEach(([l,val],i)=>{const w=270,gap=20,sx=540-(ch.length*w+(ch.length-1)*gap)/2+i*(w+gap);rrp(x,sx,1050,w,110,24);x.fillStyle='#EEF3FF';x.fill();x.fillStyle='#566690';x.font=RF(600,28);x.fillText(l,sx+w/2,1090);x.fillStyle='#0B1B3F';x.font=RF(800,44);x.fillText(String(val),sx+w/2,1140)});
+  const ch=[];if(o.pass!==undefined)ch.push(['Result',o.pass?'✅ Pass':'❌ Fail']);if(o.rank)ch.push(['Rank',o.rank+'/'+o.n]);if(o.avg!=null)ch.push(['Class average',o.avg]);if(o.top!=null)ch.push(['Topper',o.top]);
+  ch.forEach(([l,val],i)=>{const w=ch.length>3?215:270,gap=20,sx=540-(ch.length*w+(ch.length-1)*gap)/2+i*(w+gap);rrp(x,sx,1050,w,110,24);x.fillStyle='#EEF3FF';x.fill();x.fillStyle='#566690';x.font=RF(600,28);x.fillText(l,sx+w/2,1090);x.fillStyle='#0B1B3F';x.font=RF(800,44);x.fillText(String(val),sx+w/2,1140)});
   x.fillStyle=col;x.font=RF(800,56);x.fillText(msg,540,1225);
   x.textAlign='left';x.fillStyle='#566690';x.font=RF(500,32);x.fillText('📞 '+v('phone')+'   ·   '+v('school_name'),70,1350);
  });
@@ -2453,6 +2444,45 @@ Noted ho gaya|नोट हो गया|Noted
 Register me noted|रजिस्टर में नोट|Noted in register
 {} baki|{} बाकी|{} pending
 Register|रजिस्टर|Register
+MCQ (online + paper)|MCQ (ऑनलाइन + पेपर)|MCQ (online + paper)
+Subjective (likhit, answer ki jagah)|विषयनिष्ठ (लिखित, उत्तर की जगह के साथ)|Subjective (written, with answer space)
+Exam ka type|परीक्षा का प्रकार|Exam type
+Galat jawab par number kate (negative marking)|गलत उत्तर पर अंक कटें (नेगेटिव मार्किंग)|Deduct marks for wrong answers (negative marking)
+Nahi (negative nahi)|नहीं (नेगेटिव नहीं)|No (no negative marking)
+¼ number (0.25)|¼ अंक (0.25)|¼ mark (0.25)
+⅓ number (0.33)|⅓ अंक (0.33)|⅓ mark (0.33)
+½ number (0.5)|½ अंक (0.5)|½ mark (0.5)
+Pura 1 number|पूरा 1 अंक|Full 1 mark
+Pass hone ke liye kam se kam (%)|पास होने के लिए कम से कम (%)|Minimum to pass (%)
+Sawal aur option mix (shuffle) karein|सवाल और विकल्प मिलाएँ (शफल करें)|Shuffle questions and options
+Haan|हाँ|Yes
+Har jawab ke liye lines|हर उत्तर के लिए लाइनें|Lines for each answer
+2 lines (20-30 words)|2 लाइनें (20-30 शब्द)|2 lines (20-30 words)
+3 lines (30-40 words)|3 लाइनें (30-40 शब्द)|3 lines (30-40 words)
+4 lines (40-60 words)|4 लाइनें (40-60 शब्द)|4 lines (40-60 words)
+6 lines (60-80 words)|6 लाइनें (60-80 शब्द)|6 lines (60-80 words)
+8 lines (80-100 words)|8 लाइनें (80-100 शब्द)|8 lines (80-100 words)
+Instructions (optional)|निर्देश (वैकल्पिक)|Instructions (optional)
+Paper banayein|पेपर बनाएँ|Create paper
+{} sawal taiyaar hain|{} सवाल तैयार हैं|{} questions are ready
+sawal|सवाल|questions
+Pass {}%|पास {}%|Pass {}%
+Negative −{}|नेगेटिव −{}|Negative −{}
+Marks daalein|अंक दर्ज करें|Enter marks
+Marks daalein (kul {})|अंक दर्ज करें (कुल {})|Enter marks (total {})
+Mile hue number ({} me se)|मिले हुए अंक ({} में से)|Marks obtained (out of {})
+Is bachhe ka number pehle se hai|इस बच्चे का नंबर पहले से है|This student's marks already exist
+Sahi number daalein (0 se {})|सही अंक लिखें (0 से {})|Enter valid marks (0 to {})
+Save ho gaya ✓ ({})|सेव हो गया ✓ ({})|Saved ✓ ({})
+Pass|पास|Pass
+Fail|फेल|Fail
+Pass: {}|पास: {}|Pass: {}
+Fail: {}|फेल: {}|Fail: {}
+Pass marks {}%|पास अंक {}%|Pass marks {}%
+Pass hone ke liye {}% chahiye|पास होने के लिए {}% चाहिए|{}% needed to pass
+Pass ke liye {}% chahiye|पास के लिए {}% चाहिए|{}% needed to pass
+Galat jawab par {} number kategi|गलत उत्तर पर {} अंक कटेंगे|{} marks will be deducted for each wrong answer
+Result|परिणाम|Result
 `;
 const I18=(()=>{
  const ex=new Map(),core=new Map(),tp=[],cr=x=>x.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}]+$/u,'');
