@@ -145,6 +145,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);fon
 .hbn{background:linear-gradient(90deg,#DC2626,#F59E0B);color:#fff;text-align:center;padding:10px 12px;font-weight:700}.hbn .w>div{padding:2px 0}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}.cw{text-align:center;color:var(--mut);font-size:12px;font-weight:700}#panelView .cd{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 16px var(--f);padding:0;clip-path:none;cursor:pointer;position:relative}#panelView .cd.h{background:var(--red);border-color:var(--red);color:#fff}#panelView .cd.t{outline:2px solid var(--gold)}#panelView .cd.e{visibility:hidden}
 #panelView label[hidden],#panelView [hidden]{display:none!important}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.pt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 8px!important;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 6px 18px rgba(0,0,0,.07);cursor:pointer;font:700 16px var(--f)!important;color:var(--ink)!important;text-align:center;clip-path:none!important}.pt span{font-size:34px;line-height:1}.pt small{font:500 12px var(--f);color:var(--mut)}
+.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.pw{text-align:center;color:var(--mut);font-size:11px;font-weight:700}.pd{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 14px var(--f);background:var(--surface2);color:var(--mut)}.pd.P{background:#16A34A;color:#fff}.pd.A{background:#DC2626;color:#fff}.pd.L{background:#F59E0B;color:#fff}.pd.H{background:#9CA3AF;color:#fff}.pd.t{outline:2px solid var(--gold)}.pd.e{visibility:hidden}
 .card2{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}.stars{color:var(--gold);letter-spacing:2px}
 </style>
 </head>
@@ -185,6 +188,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);fon
 <table><tr><th data-i="cls"></th><th data-i="adm_fee"></th><th data-i="mon_fee"></th></tr><tbody id="feerows"></tbody></table>
 <p class="mut" data-s="fee_note"></p></div></section>
 <section><div class="w"><a id="wa2" class="btn wabtn" target="_blank" rel="noopener"></a></div></section></div>
+<div id="paView" hidden><div class="w" id="paBody" style="padding:20px 16px"></div></div>
 <div id="rsView" hidden><div class="w" id="rsBody" style="padding:20px 16px"></div></div>
 <div id="feView" hidden><div class="w" id="feBody" style="padding:20px 16px"></div></div>
 <div id="exView" hidden><div class="w" id="exBody" style="padding:20px 16px"></div></div>
@@ -197,9 +201,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);fon
 <script src="config.js"></script>
 <script src="defaults.js"></script>
 <script>
-const T={hi:{nav_home:"होम",nav_exp:"मेन्यू",nav_about:"हमारे बारे में",nav_fac:"सुविधाएँ",h1v:"कक्षा 1–8",h2v:"हिंदी + अंग्रेज़ी",hud1:"कक्षाएँ",hud2:"माध्यम",hud3:"स्थान",f_school:"कोचिंग",f_students:"छात्र व अभिभावक",f_media:"मीडिया",f_contact:"संपर्क",nav_adm:"एडमिशन",nav_fee:"शुल्क",nav_tch:"शिक्षक",nav_gal:"गैलरी",nav_not:"सूचना",nav_con:"संपर्क",apply:"अभी जुड़ें",cls:"कक्षा",adm_fee:"प्रवेश शुल्क",mon_fee:"मासिक शुल्क",addr_l:"पता",ph_l:"फोन",tm_l:"क्लास का समय",none:"अभी कुछ नहीं है।",lng:"English",nav_exd:"परीक्षा दें",nav_fck:"फीस देखें",nav_rsl:"रिज़ल्ट देखें",nav_inv:"रेफर करें",inv_msg:"NextGen Learning, कोइलाबाज़ार, राजमहल में कक्षा 1–8 की कोचिंग। देखें:",h3v:"राजमहल",nav_att:"हाज़िरी",nav_mgt:"प्रबंधन",nav_exm:"परीक्षा",nav_pnl:"पैनल",stf:"स्टाफ लॉगिन",wa_t:"व्हाट्सऐप पर बात करें",wa_msg:"नमस्ते, मुझे NextGen Learning के बारे में जानकारी चाहिए।"},
-en:{nav_home:"Home",nav_exp:"Menu",nav_about:"About",nav_fac:"Facilities",h1v:"Class 1–8",h2v:"Hindi + English",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Contact",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Contact",apply:"Join now",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Address",ph_l:"Phone",tm_l:"Class timing",none:"Nothing here yet.",lng:"Hinglish",nav_exd:"Take exam",nav_fck:"Check fee",nav_rsl:"Results",nav_inv:"Invite",inv_msg:"NextGen Learning, coaching for Class 1–8 at Koilabazar, Rajmahal. Check it out:",h3v:"Rajmahal",nav_att:"Attendance",nav_mgt:"Management",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff login",wa_t:"Chat on WhatsApp",wa_msg:"Hello, I would like to know about NextGen Learning."},
-hg:{nav_home:"Home",nav_exp:"Menu",nav_about:"Hamare Bare Me",nav_fac:"Suvidhayein",h1v:"Class 1–8",h2v:"Hindi + English",h3v:"Rajmahal",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Sampark",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Sampark",apply:"Abhi Judein",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Pata",ph_l:"Phone",tm_l:"Class ka samay",none:"Abhi kuch nahi hai.",lng:"हिन्दी",nav_exd:"Exam do",nav_fck:"Fee dekhein",nav_rsl:"Result dekhein",nav_inv:"Invite",inv_msg:"NextGen Learning, Koilabazar, Rajmahal me Class 1–8 ki coaching. Dekhein:",nav_att:"Hazri",nav_mgt:"Prabandhan",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff Login",wa_t:"WhatsApp par baat karein",wa_msg:"Namaste, mujhe NextGen Learning ke bare me jankari chahiye."}};
+const T={hi:{nav_home:"होम",nav_exp:"मेन्यू",nav_about:"हमारे बारे में",nav_fac:"सुविधाएँ",h1v:"कक्षा 1–8",h2v:"हिंदी + अंग्रेज़ी",hud1:"कक्षाएँ",hud2:"माध्यम",hud3:"स्थान",f_school:"कोचिंग",f_students:"छात्र व अभिभावक",f_media:"मीडिया",f_contact:"संपर्क",nav_adm:"एडमिशन",nav_fee:"शुल्क",nav_tch:"शिक्षक",nav_gal:"गैलरी",nav_not:"सूचना",nav_con:"संपर्क",apply:"अभी जुड़ें",cls:"कक्षा",adm_fee:"प्रवेश शुल्क",mon_fee:"मासिक शुल्क",addr_l:"पता",ph_l:"फोन",tm_l:"क्लास का समय",none:"अभी कुछ नहीं है।",lng:"English",nav_exd:"परीक्षा दें",nav_fck:"फीस देखें",nav_rsl:"रिज़ल्ट देखें",nav_par:"अभिभावक",nav_inv:"रेफर करें",inv_msg:"NextGen Learning, कोइलाबाज़ार, राजमहल में कक्षा 1–8 की कोचिंग। देखें:",h3v:"राजमहल",nav_att:"हाज़िरी",nav_mgt:"प्रबंधन",nav_exm:"परीक्षा",nav_pnl:"पैनल",stf:"स्टाफ लॉगिन",wa_t:"व्हाट्सऐप पर बात करें",wa_msg:"नमस्ते, मुझे NextGen Learning के बारे में जानकारी चाहिए।"},
+en:{nav_home:"Home",nav_exp:"Menu",nav_about:"About",nav_fac:"Facilities",h1v:"Class 1–8",h2v:"Hindi + English",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Contact",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Contact",apply:"Join now",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Address",ph_l:"Phone",tm_l:"Class timing",none:"Nothing here yet.",lng:"Hinglish",nav_exd:"Take exam",nav_fck:"Check fee",nav_rsl:"Results",nav_par:"Parents",nav_inv:"Invite",inv_msg:"NextGen Learning, coaching for Class 1–8 at Koilabazar, Rajmahal. Check it out:",h3v:"Rajmahal",nav_att:"Attendance",nav_mgt:"Management",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff login",wa_t:"Chat on WhatsApp",wa_msg:"Hello, I would like to know about NextGen Learning."},
+hg:{nav_home:"Home",nav_exp:"Menu",nav_about:"Hamare Bare Me",nav_fac:"Suvidhayein",h1v:"Class 1–8",h2v:"Hindi + English",h3v:"Rajmahal",hud1:"Classes",hud2:"Medium",hud3:"Location",f_school:"Coaching",f_students:"Students & Parents",f_media:"Media",f_contact:"Sampark",nav_adm:"Admission",nav_fee:"Fees",nav_tch:"Teachers",nav_gal:"Gallery",nav_not:"Notices",nav_con:"Sampark",apply:"Abhi Judein",cls:"Class",adm_fee:"Admission fee",mon_fee:"Monthly fee",addr_l:"Pata",ph_l:"Phone",tm_l:"Class ka samay",none:"Abhi kuch nahi hai.",lng:"हिन्दी",nav_exd:"Exam do",nav_fck:"Fee dekhein",nav_rsl:"Result dekhein",nav_par:"Parents",nav_inv:"Invite",inv_msg:"NextGen Learning, Koilabazar, Rajmahal me Class 1–8 ki coaching. Dekhein:",nav_att:"Hazri",nav_mgt:"Prabandhan",nav_exm:"Exam",nav_pnl:"Panel",stf:"Staff Login",wa_t:"WhatsApp par baat karein",wa_msg:"Namaste, mujhe NextGen Learning ke bare me jankari chahiye."}};
 let L=localStorage.getItem('lang')||'hi',S={},D={},ME=null;
 const REM=()=>localStorage.getItem('remember')!=='0';
 const AS={getItem:k=>localStorage.getItem(k)??sessionStorage.getItem(k),setItem:(k,v)=>{(REM()?localStorage:sessionStorage).setItem(k,v);(REM()?sessionStorage:localStorage).removeItem(k)},removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)}};
@@ -231,9 +235,9 @@ $('ph').textContent=p;$('ph').href='tel:'+p.replace(/[^+\d]/g,'');
 }
 async function showExam(code0){
  document.body.classList.add('pubmode');
- $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('exView').hidden=false;window.scrollTo(0,0);
- const B=$('exBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="exhome">← ${esc(v('school_name'))} website</button></p>`;
- const goHome=()=>{window.onbeforeunload=null;location.hash='';showSite()};
+ $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('paView').hidden=true;$('exView').hidden=false;window.scrollTo(0,0);
+ const B=$('exBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="exhome">← Parents</button></p>`;
+ const goHome=()=>{window.onbeforeunload=null;showParents()};
  const entry=()=>{
   B.innerHTML=`<div class="hx"><div class="em">📝</div><h2>Online Exam</h2><p>Exam number daalkar apna test dein</p></div><div class="fc"><label>Exam number<input id="xe_c" class="big" inputmode="numeric" maxlength="8" value="${esc(code0||'')}" placeholder="••••••"></label><label>Aapka naam<input id="xe_n" autocomplete="name" placeholder="Poora naam"></label><label>Roll no <small class="mut">(agar pata ho)</small><input id="xe_r" inputmode="numeric" placeholder="Jaise: 12"></label><button class="bigb" id="xe_go">Exam shuru karein →</button><p class="msg" id="xe_m" style="text-align:center;margin:10px 0 0"></p></div><ul class="tips"><li>⏱ Timer chalega. Time khatam hone par exam apne aap jama ho jayega.</li><li>📵 Exam ke beech page refresh na karein.</li><li>☑️ Har sawal ka ek hi sahi jawab hota hai.</li></ul>`+home;
   $('exhome').onclick=goHome;
@@ -276,7 +280,7 @@ async function showExam(code0){
 async function showResult(){
  document.body.classList.add('pubmode');
  $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=false;window.scrollTo(0,0);
- const B=$('rsBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="rshome">← ${esc(v('school_name'))} website</button></p>`,goHome=()=>{location.hash='';showSite()};
+ const B=$('rsBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="rshome">← Parents</button></p>`,goHome=()=>{showParents()};
  B.innerHTML='<p class="mut">Loading...</p>';
  let meta=[];try{const {data}=await sb.rpc('exam_meta');meta=data||[]}catch(e){}
  const classes=[...new Set(meta.map(m=>m.c))];
@@ -306,11 +310,74 @@ async function showResult(){
  };
  entry();
 }
+function pOpen(){
+ document.body.classList.add('pubmode');
+ ['site','admView','panelView','sheet','pubView','exView','feView','rsView'].forEach(i=>{$(i).hidden=true});$('paView').hidden=false;window.scrollTo(0,0);return $('paBody');
+}
+function showParents(){
+ const B=pOpen();history.replaceState(null,'','#parents');
+ const T=[['💰','Fee dekhein','Baki fee aur payments',()=>showFee()],['🏆','Result dekhein','Exam ka result',showResult],['📅','Hazri dekhein','Bachhe ki hazri',showAtt],['📘','Padhai ka record','Skills aur teacher remark',showStudy],['🧪','Exam do','Exam number se online test',()=>showExam('')],['🏖️','Chhuttiyan','Coaching band ke din',showHol],['📢','Soochna','Notices',()=>goSec('notices')],['🖼️','Gallery','Photos',()=>goSec('gallery')],['👩‍🏫','Teachers','Hamare shikshak',()=>goSec('teachers')],['📝','Admission aur Fees','Naya admission',showAdm],['📞','Sampark','Phone aur pata',()=>goSec('contact')]];
+ B.innerHTML=`<div class="hx"><div class="em">👨‍👩‍👧</div><h2>Parents Corner</h2><p>Bachhe se jude sab kaam ek jagah</p></div><div class="pgrid">${T.map((t,i)=>`<button class="pt" data-i="${i}"><span>${t[0]}</span>${t[1]}<small>${t[2]}</small></button>`).join('')}</div><p style="text-align:center"><button class="g" id="pa_h">← ${esc(v('school_name'))} website</button></p>`;
+ B.onclick=e=>{const b=e.target.closest('[data-i]');if(b)T[+b.dataset.i][3]();if(e.target.closest('#pa_h')){history.replaceState(null,'','#');showSite()}};
+}
+function goSec(id){showSite();history.replaceState(null,'','#');setTimeout(()=>{const el=$(id);if(el)el.scrollIntoView({behavior:'smooth'})},60)}
+async function pForm(B,hero,rpcName,render){
+ const back=`<p style="margin-top:20px;text-align:center"><button class="g" id="pa_b">← Parents</button></p>`;
+ B.innerHTML=`<div class="hx"><div class="em">${hero[0]}</div><h2>${hero[1]}</h2><p>${hero[2]}</p></div><div class="fc"><label>Bachhe ka Roll no.<input id="pf_r" class="big" inputmode="numeric" maxlength="9" placeholder="Jaise: 12"></label><label>Aapka phone number <small class="mut">(jo coaching me save hai)</small><input id="pf_p" inputmode="tel" maxlength="14" placeholder="10 ank ka number"></label><button class="bigb" id="pf_go">Dekhein →</button><p class="msg" id="pf_m" style="text-align:center;margin:10px 0 0"></p></div><ul class="tips"><li>🔒 Sirf wahi number chalega jo coaching me aapka save hai.</li></ul>`+back;
+ $('pa_b').onclick=showParents;
+ $('pf_go').onclick=async()=>{
+  const r=$('pf_r').value.trim(),ph=$('pf_p').value.replace(/\D/g,'');
+  if(!/^\d{1,9}$/.test(r)){$('pf_m').textContent='Roll no. daalein';return}
+  if(ph.length<10){$('pf_m').textContent='10 ank ka phone number daalein';return}
+  $('pf_m').className='ok';$('pf_m').textContent='Dekh rahe hain...';$('pf_go').disabled=true;
+  const {data:d,error}=await sb.rpc(rpcName,{r:+r,ph});$('pf_go').disabled=false;
+  if(error||!d||d.error){$('pf_m').className='msg';const k=d&&d.error;$('pf_m').textContent=k==='locked'?'Bahut zyada galat koshish hui. 15 minute baad dobara try karein.':k==='nomatch'?'Roll no. ya phone number match nahi hua. Wahi number daalein jo coaching me save hai.':'Kuch gadbad hui, dobara try karein.';return}
+  render(d,()=>pForm(B,hero,rpcName,render),back);
+ };
+}
+async function showAtt(){
+ const B=pOpen();history.replaceState(null,'','#att');
+ pForm(B,['📅','Hazri Dekhein','Bachhe ki roz ki hazri'],'attendance_lookup',(d,again,back)=>{
+  const kids=(d.kids||[]).filter(k=>k.status==='active'||(k.att||[]).length),HD={};(d.hol||[]).forEach(h=>{HD[h.d]=h});
+  const MP={};kids.forEach(k=>{const o={};(k.att||[]).forEach(a=>{o[a.d]=a.s});MP[k.name+k.roll]=o});
+  let mo=new Date();mo.setDate(1);const lim=new Date();lim.setDate(1);lim.setMonth(lim.getMonth()-3);const td=today(),WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const draw=()=>{
+   const y=mo.getFullYear(),m0=mo.getMonth(),first=new Date(y,m0,1).getDay(),dim=new Date(y,m0+1,0).getDate(),mn=mo.toLocaleDateString('en-US',{month:'long'});
+   B.innerHTML=`<div class="hx"><div class="em">📅</div><h2>Hazri</h2><p>Bachhe ki roz ki hazri</p></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><button class="g" id="pm_p" ${mo<=lim?'disabled':''}>◀</button><b style="font-size:20px"><span>${mn}</span> <span>${y}</span></b><button class="g" id="pm_n" ${y===new Date().getFullYear()&&m0===new Date().getMonth()?'disabled':''}>▶</button></div>`
+   +kids.map(k=>{const o=MP[k.name+k.roll];let P=0,A=0,L=0,cells=WD.map(w=>`<div class="pw">${w}</div>`).join('')+'<div class="pd e"></div>'.repeat(first);
+    for(let dd=1;dd<=dim;dd++){const key=y+'-'+String(m0+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0'),st=o[key];if(st==='P')P++;if(st==='A')A++;if(st==='L')L++;cells+=`<div class="pd ${st||(HD[key]?'H':'')} ${key===td?'t':''}">${HD[key]&&!st?'🏖️':dd}</div>`}
+    const n=P+A+L;return `<div class="kc"><div class="kh"><div class="pha">${k.photo?`<img src="${esc(k.photo)}" alt="">`:`<span>${esc((k.name||'?').charAt(0).toUpperCase())}</span>`}</div><div style="flex:1"><b style="font-size:19px">${esc(k.name)}</b><div><span class="pill">${esc(cn(k.class))}</span>${k.roll?`<span class="pill">Roll ${esc(k.roll)}</span>`:''}</div></div><div style="text-align:right"><small class="mut">Hazri</small><div class="amt" style="color:${n&&P*100/n<75?'var(--red)':'#16A34A'}">${n?Math.round(P*100/n):0}%</div></div></div><p style="margin:8px 0 0">✅ ${P} Present · ❌ ${A} Absent · 🟡 ${L} Leave</p><div class="pcal">${cells}</div></div>`}).join('')
+   +`<p class="mut" style="text-align:center"><small>🟩 Present · 🟥 Absent · 🟨 Leave · ⬜ Coaching band</small></p>`+back;
+   $('pm_p').onclick=()=>{mo=new Date(y,m0-1,1);draw()};$('pm_n').onclick=()=>{mo=new Date(y,m0+1,1);draw()};$('pa_b').onclick=showParents;window.scrollTo(0,0)};
+  draw();
+ });
+}
+async function showStudy(){
+ const B=pOpen();history.replaceState(null,'','#study');
+ pForm(B,['📘','Padhai Ka Record','Skills, exam aur teacher ka remark'],'fee_lookup',(d,again,back)=>{
+  const kids=(d.kids||[]).filter(k=>k.status==='active');
+  B.innerHTML=`<div class="hx"><div class="em">📘</div><h2>Padhai Ka Record</h2><p>${kids.length>1?'Poore parivar ke bachhe':'Aapke bachhe ki padhai'}</p></div>`+(kids.length?kids.map(k=>{
+   const G=CURR[k.class]||[],all=G.flatMap(g=>g[1]),st={};(k.skills||[]).forEach(x=>{st[x.skill]=x.status});const dn=all.filter(x=>st[x[0]]==='done').length,pct=all.length?Math.round(dn*100/all.length):0,IC={doing:'🟡',done:'✅'};
+   return `<div class="kc"><div class="kh"><div class="pha">${k.photo?`<img src="${esc(k.photo)}" alt="">`:`<span>${esc((k.name||'?').charAt(0).toUpperCase())}</span>`}</div><div style="flex:1"><b style="font-size:19px">${esc(k.name)}</b><div><span class="pill">${esc(cn(k.class))}</span>${k.roll?`<span class="pill">Roll ${esc(k.roll)}</span>`:''}</div>${k.batch?`<small class="mut">🕐 ${esc(k.batch)}</small>`:''}</div></div>`
+   +(all.length?`<div class="kd"><b>📘 Seekhne ki list: ${pct}% complete</b><div class="pgb"><div style="width:${pct}%"></div></div>${G.map(([g,it])=>`<p style="margin:8px 0 2px"><b>${esc(g)}</b></p>`+it.map(([key,l])=>`<div>${IC[st[key]]||'⬜'} ${esc(l)}</div>`).join('')).join('')}</div>`:'')
+   +((k.exams||[]).length?`<div class="kd">📝 <b>Exam:</b> ${k.exams.map(e=>esc(e.s||e.t||'Exam')+' '+e.sc+'/'+e.tot).join(' · ')}</div>`:'')
+   +((k.remarks||[]).length?`<div class="kd">👨‍🏫 <b>Teacher ke remark:</b>${k.remarks.map(r=>`<div style="margin-top:6px">${fmt(r.d)}${r.sub?' · '+esc(r.sub):''} ${stars(r.r)}${r.g?`<br>✅ ${esc(r.g)}`:''}${r.w?`<br>⚠️ ${esc(r.w)}`:''}${r.p?`<br>➡️ ${esc(r.p)}`:''}</div>`).join('')}</div>`:'')+`</div>`}).join(''):'<div class="kc"><p class="mut" style="text-align:center">Abhi koi record nahi hai</p></div>')+back;
+  $('pa_b').onclick=showParents;window.scrollTo(0,0);
+ });
+}
+async function showHol(){
+ const B=pOpen();history.replaceState(null,'','#holidays');
+ const back=`<p style="margin-top:20px;text-align:center"><button class="g" id="pa_b">← Parents</button></p>`,td=today();
+ B.innerHTML='<p class="mut">Loading...</p>';
+ let L=[];try{const {data}=await sb.from('holidays').select('*').gte('day',td).order('day').limit(60);L=data||[]}catch(e){}
+ B.innerHTML=`<div class="hx"><div class="em">🏖️</div><h2>Chhuttiyan</h2><p>Coaching band rehne ke din</p></div>`+(L.length?L.map(h=>`<div class="fk"><div><b style="font-size:18px">${fmt(h.day)}</b><br><small class="mut">${new Date(h.day+'T00:00:00').toLocaleDateString('en-US',{weekday:'long'})}${h.reason?' · '+esc(h.reason):''}</small></div><div style="font-size:30px">${h.day===td?'🔴':'🏖️'}</div></div>`).join(''):'<div class="kc"><p class="mut" style="text-align:center">Abhi koi chhutti ghoshit nahi hai. Coaching roz khuli hai.</p></div>')+back;
+ $('pa_b').onclick=showParents;
+}
 async function showFee(){
  document.body.classList.add('pubmode');
- $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('exView').hidden=true;$('rsView').hidden=true;$('feView').hidden=false;window.scrollTo(0,0);
- const B=$('feBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="fehome">← ${esc(v('school_name'))} website</button></p>`;
- const goHome=()=>{location.hash='';showSite()};
+ $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=true;$('exView').hidden=true;$('rsView').hidden=true;$('paView').hidden=true;$('feView').hidden=false;window.scrollTo(0,0);
+ const B=$('feBody'),home=`<p style="margin-top:20px;text-align:center"><button class="g" id="fehome">← Parents</button></p>`;
+ const goHome=()=>{showParents()};
  const entry=()=>{
   B.innerHTML=`<div class="hx"><div class="em">💰</div><h2>Fee Dekhein</h2><p>Apne bachhe ki baki fee check karein</p></div><div class="fc"><label>Bachhe ka Roll no.<input id="fe_r" class="big" inputmode="numeric" maxlength="9" placeholder="Jaise: 12"></label><label>Aapka phone number <small class="mut">(jo coaching me save hai)</small><input id="fe_p" inputmode="tel" maxlength="14" placeholder="10 ank ka number"></label><button class="bigb" id="fe_go">Fee dekhein →</button><p class="msg" id="fe_m" style="text-align:center;margin:10px 0 0"></p></div><ul class="tips"><li>👨‍👩‍👧 Agar aapke ek se zyada bachhe hain, to sabki fee ek saath dikhegi.</li><li>🔒 Sirf wahi number chalega jo coaching me aapka save hai.</li></ul>`+home;
   $('fehome').onclick=goHome;
@@ -339,7 +406,7 @@ async function showFee(){
 }
 async function showPub(t){
  document.body.classList.add('pubmode');
- $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=false;$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;
+ $('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;$('pubView').hidden=false;$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('paView').hidden=true;
  $('pubBody').innerHTML='<p class="mut">Loading...</p>';window.scrollTo(0,0);
  const {data:d}=sb?await sb.rpc('public_profile',{t}):{data:null};
  const home=`<p style="margin-top:20px"><button class="g" id="pubhome">← ${esc(v('school_name'))} website</button></p>`;
@@ -381,7 +448,7 @@ const POSTS=["Director","Teacher","Coordinator","Office Staff","Other"];
 const ACC={admin:"Full control (Admin)",teacher:"Teacher (students, attendance, notices)",staff:"Basic (sirf notices dekhna)"};
 const isAdm=()=>ME&&(ME.access==='owner'||ME.access==='admin');
 const lvl=t=>ME.access==='owner'?'edit':((t==='student'?ME.fees_access:ME.salary_access)||'none');
-const allowed=k=>{if(k==='fees'||k==='reminder'||k==='report'||k==='ssearch'||k==='feeset'||k==='feehist')return lvl('student')!=='none';if(k==='salary')return lvl('employee')!=='none';return isAdm()||(ME.access==='teacher'?['students','sa','notices'].includes(k):k==='notices')};
+const allowed=k=>{if(k==='fees'||k==='reminder'||k==='report'||k==='ssearch'||k==='feeset'||k==='feehist')return lvl('student')!=='none';if(k==='salary')return lvl('employee')!=='none';return isAdm()||(ME.access==='teacher'?['students','sa','atthist','notices'].includes(k):k==='notices')};
 async function fn(body){
  const {data,error}=await sb.functions.invoke('staff-admin',{body});
  if(error)throw new Error(error.message);
@@ -408,18 +475,19 @@ const TABS={
  missing:{label:'Missing Info',run:missingTab},
  birthdays:{label:'Birthdays',run:bdayTab},
  holidays:{label:'Holidays / छुट्टी',run:holidaysTab},
+ atthist:{label:'Attendance History',run:atthistTab},
  exam:{label:'Exam / परीक्षा',run:examTab},
  examres:{label:'Results',run:examresTab},
  salary:{label:'Salary / वेतन',run:()=>mgmtList('employee')},
  gallery:{label:'Gallery',run:()=>crud('gallery',[['url','Photos (ek saath kai chun sakte hain)','photos'],['caption','Caption (optional)']],['url','caption'],'created_at',true)}
 };
 
-const ICON={fees:'💰',salary:'💼',site:'✏️',staff:'👥',students:'🎓',sa:'✅',ta:'🧑‍🏫',teachers:'👩‍🏫',notices:'📢',gallery:'🖼️',reminder:'🔔',report:'📊',feehist:'📜',ssearch:'🔍',missing:'❓',birthdays:'🎂',holidays:'🏖️',feeset:'🧾',batches:'🕐',classes:'🏫',exam:'📋',examres:'🏆'};
+const ICON={fees:'💰',salary:'💼',site:'✏️',staff:'👥',students:'🎓',sa:'✅',ta:'🧑‍🏫',teachers:'👩‍🏫',notices:'📢',gallery:'🖼️',reminder:'🔔',report:'📊',feehist:'📜',ssearch:'🔍',missing:'❓',birthdays:'🎂',holidays:'🏖️',atthist:'🗂️',feeset:'🧾',batches:'🕐',classes:'🏫',exam:'📋',examres:'🏆'};
 let BAR='home';
 const setBar=a=>{BAR=a;renderBar();$('waf').classList.toggle('nop',a==='panel')};
-function showSite(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=false;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;setBar('home');window.scrollTo(0,0)}
-function showAdm(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=false;$('panelView').hidden=true;$('sheet').hidden=true;setBar('adm');window.scrollTo(0,0)}
-function showPanel(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=false;$('sheet').hidden=true;setBar('panel');window.scrollTo(0,0)}
+function showSite(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('paView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=false;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;setBar('home');window.scrollTo(0,0)}
+function showAdm(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('paView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=false;$('panelView').hidden=true;$('sheet').hidden=true;setBar('adm');window.scrollTo(0,0)}
+function showPanel(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('paView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=true;$('admView').hidden=true;$('panelView').hidden=false;$('sheet').hidden=true;setBar('panel');window.scrollTo(0,0)}
 const barLabel=()=>{renderBar();renderBday()};
 async function renderBday(){
  const el=$('bday'),adm=ME&&(ME.access==='owner'||ME.access==='admin');
@@ -471,11 +539,11 @@ function openTab(k){lastTab=k;PTAB='det';
 }
 const goFirst=()=>openTab(Object.keys(TABS).filter(allowed)[0]);
 const foldersHTML=(groups)=>groups.map(g=>`<details class="fold" open><summary>${g[0]}</summary><div class="shg">${g[1]}</div></details>`).join('');
-const GROUPS=[['📁 Management',['ssearch','fees','feeset','report','feehist','salary']],['📁 Students',['students','birthdays','missing','batches','classes']],['📁 Staff',['teachers','staff']],['📁 Attendance',['sa','ta','holidays']],['📁 Exam',['exam','examres']],['📁 Website',['site','notices','gallery']]];
+const GROUPS=[['📁 Management',['ssearch','fees','feeset','report','feehist','salary']],['📁 Students',['students','birthdays','missing','batches','classes']],['📁 Staff',['teachers','staff']],['📁 Attendance',['sa','atthist','ta','holidays']],['📁 Exam',['exam','examres']],['📁 Website',['site','notices','gallery']]];
 const FOLD=[['Attendance','nav_att','✅'],['Management','nav_mgt','💼'],['Exam','nav_exm','📋']];
 function folderKeys(n){const ks=Object.keys(TABS).filter(allowed),g=GROUPS.find(g=>g[0].includes(n));return g?g[1].filter(k=>ks.includes(k)):[]}
 function renderBar(){
- const t=T[L],it=[['home','🏠',t.nav_home],['adm','📝',t.nav_adm],['exd','🧪',t.nav_exd],['fck','💰',t.nav_fck],['rsl','🏆',t.nav_rsl],['inv','🎁',t.nav_inv]];
+ const t=T[L],it=[['home','🏠',t.nav_home],['adm','📝',t.nav_adm],['par','👨‍👩‍👧',t.nav_par],['inv','🎁',t.nav_inv]];
  if(ME)FOLD.forEach(([n,k,ic])=>{if(folderKeys(n).length)it.push(['f:'+n,ic,t[k]])});
  it.push(['exp','🧭',t.nav_exp],['panel',ME?'🎮':'🔐',ME?t.nav_pnl:t.stf]);
  $('bar').innerHTML=it.map(([id,ic,l])=>`<button data-b="${id}" class="${id===BAR?'on':''}"><span>${ic}</span>${esc(l)}</button>`).join('');
@@ -492,6 +560,7 @@ function invite(){
 }
 function barGo(id){
  if(id==='inv')return invite();
+ if(id==='par')return showParents();
  if(id==='exd')return showExam('');
  if(id==='fck')return showFee();
  if(id==='rsl')return showResult();
@@ -1097,6 +1166,52 @@ async function resultCardBlob(o){
   x.fillStyle=col;x.font=RF(800,56);x.fillText(msg,540,1225);
   x.textAlign='left';x.fillStyle='#566690';x.font=RF(500,32);x.fillText('📞 '+v('phone')+'   ·   '+v('school_name'),70,1350);
  });
+}
+
+/* ---------- Attendance History ---------- */
+async function atthistTab(){
+ const m=$('pmain');m.innerHTML='<p class="mut">Loading...</p>';
+ const {data:st}=await sb.from('students').select('id,name,class,roll,batch_id,status').order('roll',{nullsFirst:false}).order('name');
+ const S={};(st||[]).forEach(x=>{S[x.id]=x});
+ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),CK={};
+ m.innerHTML=`<div class="f"><label>Samay<select id="ah_p"><option value="td">Aaj</option><option value="w1">Pichla 1 hafta</option><option value="cm" selected>Is mahina</option><option value="pm">Pichla mahina</option><option value="m3">Pichle 3 mahine</option><option value="cu">Custom</option></select></label><label>Dikhayein<select id="ah_v"><option value="stu">Bachhe-wise (kitne din aaya)</option><option value="day">Din-wise (roz ka record)</option></select></label><label id="ah_l1" hidden>Se<input id="ah_f" type="date" value="${monthStart()}"></label><label id="ah_l2" hidden>Tak<input id="ah_t" type="date" value="${today()}"></label><label>Batch (time)<select id="ah_b"><option value="ALL">Sabhi</option>${BATCHES.map(b=>`<option value="${b.id}">${esc(bl(b))}</option>`).join('')}<option value="NONE">Bina batch wale</option></select></label><label>Class<select id="ah_c"><option value="ALL">Sabhi class</option>${CONFIG.classes.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label><label>Naam<input id="ah_q" placeholder="Search"></label></div><div id="ah_o"></div>`;
+ const range=()=>{const v=$('ah_p').value,t=today(),now=new Date(t+'T00:00:00');
+  if(v==='td')return [t,t];if(v==='w1'){const d=new Date(now);d.setDate(d.getDate()-6);return [ymd(d),t]}
+  if(v==='cm')return [monthStart(),t];if(v==='pm'){const a=new Date(now.getFullYear(),now.getMonth()-1,1),b=new Date(now.getFullYear(),now.getMonth(),0);return [ymd(a),ymd(b)]}
+  if(v==='m3'){const a=new Date(now.getFullYear(),now.getMonth()-2,1);return [ymd(a),t]}
+  return [$('ah_f').value||'2000-01-01',$('ah_t').value||t]};
+ let CUR=null;
+ const load=async()=>{
+  $('ah_l1').hidden=$('ah_l2').hidden=$('ah_p').value!=='cu';
+  const [f,t]=range(),key=f+'|'+t;
+  if(!CK[key]){$('ah_o').innerHTML='<p class="mut">Loading...</p>';let rows=[];
+   for(let o=0;o<30000;o+=1000){const {data,error}=await sb.from('student_attendance').select('student_id,date,status').gte('date',f).lte('date',t).order('date').range(o,o+999);if(error){$('ah_o').innerHTML='<p class="msg">'+esc(error.message)+'</p>';return}rows=rows.concat(data||[]);if(!data||data.length<1000)break}
+   const {data:hs}=await sb.from('holidays').select('*').gte('day',f).lte('day',t);CK[key]={rows,hs:hs||[]}}
+  CUR={f,t,...CK[key]};draw()};
+ const draw=()=>{
+  const {f,t,rows,hs}=CUR,b=$('ah_b').value,c=$('ah_c').value,q=$('ah_q').value.trim().toLowerCase(),vw=$('ah_v').value;
+  const ok=s=>s&&(b==='ALL'||(b==='NONE'?!s.batch_id:s.batch_id===b))&&(c==='ALL'||s.class===c)&&(!q||String(s.name).toLowerCase().includes(q));
+  const P={},D={};rows.forEach(r=>{const s=S[r.student_id];if(!ok(s))return;const p=P[r.student_id]=P[r.student_id]||{p:0,a:0,l:0,days:[]};p[r.status.toLowerCase()]++;p.days.push(r);const d=D[r.date]=D[r.date]||{p:0,a:0,l:0,ab:[]};d[r.status.toLowerCase()]++;if(r.status==='A')d.ab.push(s.name)});
+  const days=Object.keys(D).length,tp=Object.values(P).reduce((a,x)=>a+x.p,0),tt=Object.values(P).reduce((a,x)=>a+x.p+x.a+x.l,0),HD={};hs.forEach(h=>{HD[h.day]=h});
+  const sum=`<div class="rg"><div class="rc"><small>Hazri ke din</small><b>${days}</b></div><div class="rc"><small>Coaching band</small><b>${hs.length}</b></div><div class="rc"><small>Average hazri</small><b style="color:var(--neon)">${tt?Math.round(tp*100/tt):0}%</b></div><div class="rc"><small>Kul absent</small><b style="color:var(--red)">${Object.values(P).reduce((a,x)=>a+x.a,0)}</b></div></div><p><button class="g" id="ah_pr">🖨️ Print / PDF</button></p>`;
+  let body='';
+  if(vw==='stu'){const L=Object.keys(P).map(id=>({s:S[id],...P[id]})).sort((x,y)=>(x.s.roll??1e9)-(y.s.roll??1e9)||String(x.s.name).localeCompare(String(y.s.name)));
+   body=L.length?`<div class="wrap"><table><tr><th>Bachha</th><th>P</th><th>A</th><th>L</th><th>%</th></tr>${L.map(x=>{const n=x.p+x.a+x.l,pc=n?Math.round(x.p*100/n):0;return `<tr data-id="${x.s.id}" style="cursor:pointer"><td>${x.s.roll?esc(x.s.roll)+'. ':''}${esc(x.s.name)}<br><small class="mut">${esc(cn(x.s.class))}${x.s.status&&x.s.status!=='active'?' · '+(x.s.status==='left'?'Left':'Pass out'):''}</small></td><td>${x.p}</td><td style="color:var(--red)">${x.a}</td><td>${x.l}</td><td><b style="color:${pc<75?'var(--red)':'var(--neon)'}">${pc}%</b></td></tr>`}).join('')}</table></div><small class="mut">Kisi bachhe par tap karke uska din-wise record dekhein. 75% se kam laal dikhta hai.</small>`:'<p class="mut">Is chunav me koi record nahi hai.</p>'}
+  else{const ds=[...new Set([...Object.keys(D),...hs.map(h=>h.day)])].sort().reverse();
+   body=ds.length?`<div class="wrap"><table><tr><th>Date</th><th>P</th><th>A</th><th>L</th></tr>${ds.map(d=>HD[d]&&!D[d]?`<tr><td>${fmt(d)}</td><td colspan="3">🏖️ Coaching band${HD[d].reason?' · '+esc(HD[d].reason):''}</td></tr>`:`<tr><td>${fmt(d)}${HD[d]?' 🏖️':''}${D[d].ab.length?`<br><small style="color:var(--red)">Absent: ${esc(D[d].ab.slice(0,12).join(', '))}${D[d].ab.length>12?' +'+(D[d].ab.length-12):''}</small>`:''}</td><td>${D[d].p}</td><td style="color:var(--red)">${D[d].a}</td><td>${D[d].l}</td></tr>`).join('')}</table></div>`:'<p class="mut">Is chunav me koi record nahi hai.</p>'}
+  $('ah_o').innerHTML=sum+body;
+  $('ah_pr').onclick=()=>{let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
+   pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px"><button id="pv_p">🖨️ Print / PDF</button><button id="pv_c">Band karein</button></div><div style="max-width:800px;margin:0 auto;padding:16px;font:15px/1.5 sans-serif"><h2 style="text-align:center;margin:0">${esc(v('school_name'))}</h2><p style="text-align:center"><b>Attendance History</b><br>${fmt(f)} se ${fmt(t)}</p>${$('ah_o').querySelector('table')?$('ah_o').querySelector('table').outerHTML.replace('<table','<table border="1" cellpadding="5" style="width:100%;border-collapse:collapse"'):''}</div>`;
+   pv.hidden=false;$('pv_p').onclick=()=>window.print();$('pv_c').onclick=()=>{pv.hidden=true}};
+  $('ah_o').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const x=P[tr.dataset.id],s=S[tr.dataset.id];
+   const ds=[...x.days.map(r=>({d:r.date,s:r.status})),...hs.filter(h=>!x.days.some(r=>r.date===h.day)).map(h=>({d:h.day,s:'H',r:h.reason}))].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+   let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
+   const nm={P:'✅ Present',A:'❌ Absent',L:'🟡 Leave',H:'🏖️ Coaching band'};
+   pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px"><button id="pv_p">🖨️ Print / PDF</button><button id="pv_c">Band karein</button></div><div style="max-width:600px;margin:0 auto;padding:16px;font:16px/1.5 sans-serif"><h3 style="margin:0">${esc(s.name)}${s.roll?' (Roll '+esc(s.roll)+')':''}</h3><p style="margin:2px 0 10px">${esc(cn(s.class))} · ${fmt(f)} se ${fmt(t)} · ✅ ${x.p} · ❌ ${x.a} · 🟡 ${x.l}</p><table border="1" cellpadding="6" style="width:100%;border-collapse:collapse">${ds.map(r=>`<tr><td>${fmt(r.d)}</td><td style="color:${r.s==='P'?'#16A34A':r.s==='A'?'#DC2626':'#666'}">${nm[r.s]||r.s}${r.r?' · '+esc(r.r):''}</td></tr>`).join('')}</table></div>`;
+   pv.hidden=false;$('pv_p').onclick=()=>window.print();$('pv_c').onclick=()=>{pv.hidden=true}};
+ };
+ ['ah_p','ah_f','ah_t'].forEach(i=>$(i).onchange=load);['ah_v','ah_b','ah_c'].forEach(i=>$(i).onchange=()=>CUR&&draw());$('ah_q').oninput=()=>CUR&&draw();
+ load();
 }
 
 /* ---------- Birthdays (upcoming) ---------- */
@@ -2512,6 +2627,47 @@ Jawab dekhein (sahi / galat)|उत्तर देखें (सही / गल
 Is result me jawab save nahi hain|इस रिज़ल्ट में उत्तर सेव नहीं हैं|No answers are saved in this result
 Baad me jawab dekhne ke liye neeche bar me "Result dekhein" use karein|बाद में उत्तर देखने के लिए नीचे बार में "रिज़ल्ट देखें" इस्तेमाल करें|To view answers later, use "Results" in the bottom bar
 Bachhe ka jawab|बच्चे का उत्तर|Student's answer
+Parents Corner|अभिभावक कोना|Parents Corner
+Bachhe se jude sab kaam ek jagah|बच्चे से जुड़े सभी काम एक जगह|Everything about your child in one place
+Baki fee aur payments|बाकी फीस और भुगतान|Pending fee and payments
+Exam ka result|परीक्षा का रिज़ल्ट|Exam result
+Bachhe ki hazri|बच्चे की हाज़िरी|Child's attendance
+Hazri dekhein|हाज़िरी देखें|View attendance
+Hazri Dekhein|हाज़िरी देखें|View Attendance
+Bachhe ki roz ki hazri|बच्चे की रोज़ की हाज़िरी|Your child's daily attendance
+Hazri|हाज़िरी|Attendance
+Padhai ka record|पढ़ाई का रिकॉर्ड|Study record
+Padhai Ka Record|पढ़ाई का रिकॉर्ड|Study Record
+Skills aur teacher remark|कौशल और शिक्षक की टिप्पणी|Skills and teacher remarks
+Skills, exam aur teacher ka remark|कौशल, परीक्षा और शिक्षक की टिप्पणी|Skills, exams and teacher remarks
+Poore parivar ke bachhe|पूरे परिवार के बच्चे|All children of the family
+Aapke bachhe ki padhai|आपके बच्चे की पढ़ाई|Your child's study
+Exam do|परीक्षा दें|Take exam
+Exam number se online test|परीक्षा नंबर से ऑनलाइन टेस्ट|Online test with exam number
+Chhuttiyan|छुट्टियाँ|Holidays
+Coaching band ke din|कोचिंग बंद के दिन|Days coaching is closed
+Coaching band rehne ke din|कोचिंग बंद रहने के दिन|Days coaching stays closed
+Abhi koi chhutti ghoshit nahi hai. Coaching roz khuli hai|अभी कोई छुट्टी घोषित नहीं है। कोचिंग रोज़ खुली है|No holiday announced. Coaching is open daily
+Soochna|सूचना|Notices
+Hamare shikshak|हमारे शिक्षक|Our teachers
+Admission aur Fees|एडमिशन और फीस|Admission and Fees
+Naya admission|नया एडमिशन|New admission
+Sampark|संपर्क|Contact
+Phone aur pata|फोन और पता|Phone and address
+Dekhein →|देखें →|View →
+Abhi koi record nahi hai|अभी कोई रिकॉर्ड नहीं है|No record yet
+Teacher ke remark|शिक्षक की टिप्पणी|Teacher's remarks
+Attendance History|हाज़िरी हिस्ट्री|Attendance History
+Hazri ke din|हाज़िरी के दिन|Attendance days
+Average hazri|औसत हाज़िरी|Average attendance
+Kul absent|कुल अनुपस्थित|Total absent
+Bachhe-wise (kitne din aaya)|बच्चे के अनुसार (कितने दिन आया)|Student-wise (days attended)
+Din-wise (roz ka record)|दिन के अनुसार (रोज़ का रिकॉर्ड)|Day-wise (daily record)
+Pichla mahina|पिछला महीना|Last month
+Kisi bachhe par tap karke uska din-wise record dekhein. 75% se kam laal dikhta hai|किसी बच्चे पर टैप करके उसका दिन-वार रिकॉर्ड देखें। 75% से कम लाल दिखता है|Tap a student to see the day-wise record. Below 75% is shown in red
+Is chunav me koi record nahi hai|इस चुनाव में कोई रिकॉर्ड नहीं है|No records in this selection
+Absent: {}|अनुपस्थित: {}|Absent: {}
+Dikhayein|दिखाएँ|Show
 `;
 const I18=(()=>{
  const ex=new Map(),core=new Map(),tp=[],cr=x=>x.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}]+$/u,'');
@@ -2562,7 +2718,7 @@ i18Obs.observe(document.body,{childList:true,subtree:true,characterData:true,att
 
 i18Apply();
 loadHolidayBanner();
-const hp=()=>{let m=location.hash.match(/^#p=([A-Za-z0-9]{16,64})$/);if(m)return showPub(m[1]);m=location.hash.match(/^#exam(?:=(\d{4,8}))?$/);if(m)return showExam(m[1]||'');if(location.hash==='#result')return showResult();if(location.hash==='#fee')showFee()};
+const hp=()=>{let m=location.hash.match(/^#p=([A-Za-z0-9]{16,64})$/);if(m)return showPub(m[1]);m=location.hash.match(/^#exam(?:=(\d{4,8}))?$/);if(m)return showExam(m[1]||'');if(location.hash==='#parents')return showParents();if(location.hash==='#att')return showAtt();if(location.hash==='#study')return showStudy();if(location.hash==='#holidays')return showHol();if(location.hash==='#result')return showResult();if(location.hash==='#fee')showFee()};
 hp();addEventListener('hashchange',hp);
 </script>
 </body>
