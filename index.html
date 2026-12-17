@@ -148,6 +148,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--mut);fon
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
 .pt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 8px!important;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 6px 18px rgba(0,0,0,.07);cursor:pointer;font:700 16px var(--f)!important;color:var(--ink)!important;text-align:center;clip-path:none!important}.pt span{font-size:34px;line-height:1}.pt small{font:500 12px var(--f);color:var(--mut)}
 .pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.pw{text-align:center;color:var(--mut);font-size:11px;font-weight:700}.pd{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 14px var(--f);background:var(--surface2);color:var(--mut)}.pd.P{background:#16A34A;color:#fff}.pd.A{background:#DC2626;color:#fff}.pd.L{background:#F59E0B;color:#fff}.pd.H{background:#9CA3AF;color:#fff}.pd.t{outline:2px solid var(--gold)}.pd.e{visibility:hidden}
+.regw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.reg{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}.reg th,.reg td{padding:0;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:27px;height:34px}
+.reg th.rn{position:sticky;left:0;z-index:2;background:var(--surface);text-align:left;padding:4px 8px;min-width:130px;max-width:150px;white-space:normal;border-right:2px solid var(--line);font:700 13px var(--f);line-height:1.2}.reg th.rn span{color:var(--mut)}
+.reg .rh{background:var(--surface2);font:800 12px var(--f);line-height:1.1;cursor:pointer}.reg .rh small{color:var(--mut);font-weight:600}.reg .rh.rsun{color:var(--red)}.reg .rh.rhol{background:rgba(148,163,184,.3)}
+.reg td.rP{background:rgba(22,163,74,.16);color:#16A34A;font-weight:700}.reg td.rA{background:rgba(220,38,38,.2);color:#DC2626;font-weight:800}.reg td.rL{background:rgba(245,158,11,.22);color:#D97706;font-weight:700}.reg td.rS{background:rgba(148,163,184,.12);color:var(--mut)}.reg td.rH{background:rgba(148,163,184,.3);color:var(--mut);font-size:10px}.reg td.rt{box-shadow:inset 0 0 0 2px var(--gold)}
+.reg .rtt{background:var(--surface2);font-weight:700;min-width:34px}.reg .rf{background:var(--surface2);color:var(--red);font-weight:800;cursor:pointer}
+.regk{display:inline-block;min-width:20px;text-align:center;border-radius:5px;padding:0 4px;font-weight:700}.regk.rP{background:rgba(22,163,74,.16);color:#16A34A}.regk.rA{background:rgba(220,38,38,.2);color:#DC2626}.regk.rL{background:rgba(245,158,11,.22);color:#D97706}.regk.rS,.regk.rH{background:rgba(148,163,184,.25)}
 .card2{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}.stars{color:var(--gold);letter-spacing:2px}
 </style>
 </head>
@@ -448,7 +455,7 @@ const POSTS=["Director","Teacher","Coordinator","Office Staff","Other"];
 const ACC={admin:"Full control (Admin)",teacher:"Teacher (students, attendance, notices)",staff:"Basic (sirf notices dekhna)"};
 const isAdm=()=>ME&&(ME.access==='owner'||ME.access==='admin');
 const lvl=t=>ME.access==='owner'?'edit':((t==='student'?ME.fees_access:ME.salary_access)||'none');
-const allowed=k=>{if(k==='fees'||k==='reminder'||k==='report'||k==='ssearch'||k==='feeset'||k==='feehist')return lvl('student')!=='none';if(k==='salary')return lvl('employee')!=='none';return isAdm()||(ME.access==='teacher'?['students','sa','atthist','notices'].includes(k):k==='notices')};
+const allowed=k=>{if(k==='fees'||k==='reminder'||k==='report'||k==='ssearch'||k==='feeset'||k==='feehist')return lvl('student')!=='none';if(k==='salary')return lvl('employee')!=='none';return isAdm()||(ME.access==='teacher'?['students','sa','attreg','atthist','notices'].includes(k):k==='notices')};
 async function fn(body){
  const {data,error}=await sb.functions.invoke('staff-admin',{body});
  if(error)throw new Error(error.message);
@@ -476,13 +483,14 @@ const TABS={
  birthdays:{label:'Birthdays',run:bdayTab},
  holidays:{label:'Holidays / छुट्टी',run:holidaysTab},
  atthist:{label:'Attendance History',run:atthistTab},
+ attreg:{label:'Monthly Register',run:attregTab},
  exam:{label:'Exam / परीक्षा',run:examTab},
  examres:{label:'Results',run:examresTab},
  salary:{label:'Salary / वेतन',run:()=>mgmtList('employee')},
  gallery:{label:'Gallery',run:()=>crud('gallery',[['url','Photos (ek saath kai chun sakte hain)','photos'],['caption','Caption (optional)']],['url','caption'],'created_at',true)}
 };
 
-const ICON={fees:'💰',salary:'💼',site:'✏️',staff:'👥',students:'🎓',sa:'✅',ta:'🧑‍🏫',teachers:'👩‍🏫',notices:'📢',gallery:'🖼️',reminder:'🔔',report:'📊',feehist:'📜',ssearch:'🔍',missing:'❓',birthdays:'🎂',holidays:'🏖️',atthist:'🗂️',feeset:'🧾',batches:'🕐',classes:'🏫',exam:'📋',examres:'🏆'};
+const ICON={fees:'💰',salary:'💼',site:'✏️',staff:'👥',students:'🎓',sa:'✅',ta:'🧑‍🏫',teachers:'👩‍🏫',notices:'📢',gallery:'🖼️',reminder:'🔔',report:'📊',feehist:'📜',ssearch:'🔍',missing:'❓',birthdays:'🎂',holidays:'🏖️',atthist:'🗂️',attreg:'📒',feeset:'🧾',batches:'🕐',classes:'🏫',exam:'📋',examres:'🏆'};
 let BAR='home';
 const setBar=a=>{BAR=a;renderBar();$('waf').classList.toggle('nop',a==='panel')};
 function showSite(){document.body.classList.remove('pubmode');$('exView').hidden=true;$('feView').hidden=true;$('rsView').hidden=true;$('paView').hidden=true;window.onbeforeunload=null;$('pubView').hidden=true;$('site').hidden=false;$('admView').hidden=true;$('panelView').hidden=true;$('sheet').hidden=true;setBar('home');window.scrollTo(0,0)}
@@ -539,7 +547,7 @@ function openTab(k){lastTab=k;PTAB='det';
 }
 const goFirst=()=>openTab(Object.keys(TABS).filter(allowed)[0]);
 const foldersHTML=(groups)=>groups.map(g=>`<details class="fold" open><summary>${g[0]}</summary><div class="shg">${g[1]}</div></details>`).join('');
-const GROUPS=[['📁 Management',['ssearch','fees','feeset','report','feehist','salary']],['📁 Students',['students','birthdays','missing','batches','classes']],['📁 Staff',['teachers','staff']],['📁 Attendance',['sa','atthist','ta','holidays']],['📁 Exam',['exam','examres']],['📁 Website',['site','notices','gallery']]];
+const GROUPS=[['📁 Management',['ssearch','fees','feeset','report','feehist','salary']],['📁 Students',['students','birthdays','missing','batches','classes']],['📁 Staff',['teachers','staff']],['📁 Attendance',['sa','attreg','atthist','ta','holidays']],['📁 Exam',['exam','examres']],['📁 Website',['site','notices','gallery']]];
 const FOLD=[['Attendance','nav_att','✅'],['Management','nav_mgt','💼'],['Exam','nav_exm','📋']];
 function folderKeys(n){const ks=Object.keys(TABS).filter(allowed),g=GROUPS.find(g=>g[0].includes(n));return g?g[1].filter(k=>ks.includes(k)):[]}
 function renderBar(){
@@ -1166,6 +1174,45 @@ async function resultCardBlob(o){
   x.fillStyle=col;x.font=RF(800,56);x.fillText(msg,540,1225);
   x.textAlign='left';x.fillStyle='#566690';x.font=RF(500,32);x.fillText('📞 '+v('phone')+'   ·   '+v('school_name'),70,1350);
  });
+}
+
+/* ---------- Monthly Attendance Register ---------- */
+let RGM=null;
+async function attregTab(){
+ const m=$('pmain');m.innerHTML='<p class="mut">Loading...</p>';
+ if(!RGM){RGM=new Date();RGM.setDate(1)}
+ const y=RGM.getFullYear(),mo=RGM.getMonth(),dim=new Date(y,mo+1,0).getDate(),pad=n=>String(n).padStart(2,'0'),mk=y+'-'+pad(mo+1),f=mk+'-01',t=mk+'-'+pad(dim),td=today();
+ const [{data:st},hsR]=await Promise.all([sb.from('students').select('id,name,class,roll,batch_id,status').order('roll',{nullsFirst:false}).order('name'),sb.from('holidays').select('*').gte('day',f).lte('day',t)]);
+ let rows=[];for(let o=0;o<30000;o+=1000){const {data,error}=await sb.from('student_attendance').select('student_id,date,status').gte('date',f).lte('date',t).order('date').range(o,o+999);if(error){m.innerHTML='<p class="msg">'+esc(error.message)+'</p>';return}rows=rows.concat(data||[]);if(!data||data.length<1000)break}
+ const HD={};(hsR.data||[]).forEach(h=>{HD[h.day]=h});const A={};rows.forEach(r=>{(A[r.student_id]=A[r.student_id]||{})[r.date]=r.status});
+ const mn=RGM.toLocaleDateString('en-US',{month:'long'});
+ m.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button class="g" id="rg_p">◀</button><b style="font-size:21px"><span>${mn}</span> <span>${y}</span></b><button class="g" id="rg_n" ${mk>=td.slice(0,7)?'disabled':''}>▶</button></div><div class="f" style="margin-top:8px"><label>Batch (time)<select id="rg_b"><option value="ALL">Sabhi</option>${BATCHES.map(b=>`<option value="${b.id}">${esc(bl(b))}</option>`).join('')}<option value="NONE">Bina batch wale</option></select></label><label>Class<select id="rg_c"><option value="ALL">Sabhi class</option>${CONFIG.classes.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label><label>Naam<input id="rg_q" placeholder="Search"></label></div><div id="rg_o"></div>`;
+ $('rg_b').value=AT.b&&BATCHES.some(b=>b.id===AT.b)?AT.b:'ALL';
+ $('rg_p').onclick=()=>{RGM=new Date(y,mo-1,1);attregTab()};$('rg_n').onclick=()=>{RGM=new Date(y,mo+1,1);attregTab()};
+ const days=Array.from({length:dim},(_,i)=>{const d=i+1,k=mk+'-'+pad(d),dow=new Date(y,mo,d).getDay();return {d,k,dow}});
+ const draw=()=>{
+  const b=$('rg_b').value,c=$('rg_c').value,q=$('rg_q').value.trim().toLowerCase();
+  const L=(st||[]).filter(s=>(s.status==='active'||A[s.id])&&(b==='ALL'||(b==='NONE'?!s.batch_id:s.batch_id===b))&&(c==='ALL'||s.class===c)&&(!q||String(s.name).toLowerCase().includes(q)));
+  const dayAb={},dayP={};let tP=0,tN=0,tA=0;
+  const body=L.map(s=>{let P=0,Ab=0,Lv=0;const a=A[s.id]||{};
+   const cells=days.map(x=>{const v=a[x.k];if(v==='P'){P++;dayP[x.k]=(dayP[x.k]||0)+1}else if(v==='A'){Ab++;(dayAb[x.k]=dayAb[x.k]||[]).push(s.name)}else if(v==='L')Lv++;
+    const cls=v?'r'+v:HD[x.k]?'rH':x.dow===0?'rS':'rN';return `<td class="${cls}${x.k===td?' rt':''}">${v||(HD[x.k]?'H':x.dow===0?'·':'')}</td>`}).join('');
+   const n=P+Ab+Lv,pc=n?Math.round(P*100/n):0;tP+=P;tN+=n;tA+=Ab;
+   return `<tr><th class="rn"><span>${s.roll?esc(s.roll)+'.':''}</span> ${esc(s.name)}<br><small class="mut">${esc(cn(s.class))}${s.status&&s.status!=='active'?' · '+(s.status==='left'?'Left':'Pass out'):''}</small></th>${cells}<td class="rtt">${P}</td><td class="rtt" style="color:var(--red)">${Ab}</td><td class="rtt">${Lv}</td><td class="rtt"><b style="color:${pc<75?'var(--red)':'var(--neon)'}">${pc}%</b></td></tr>`}).join('');
+  const head=`<tr><th class="rn">Bachha</th>${days.map(x=>`<th class="rh${x.dow===0?' rsun':''}${HD[x.k]?' rhol':''}" data-d="${x.k}">${x.d}<br><small>${'SMTWTFS'[x.dow]}</small></th>`).join('')}<th class="rtt">P</th><th class="rtt">A</th><th class="rtt">L</th><th class="rtt">%</th></tr>`;
+  const foot=`<tr><th class="rn">Absent</th>${days.map(x=>`<td class="rf" data-d="${x.k}">${(dayAb[x.k]||[]).length||''}</td>`).join('')}<td colspan="4"></td></tr>`;
+  const worked=days.filter(x=>dayP[x.k]||dayAb[x.k]).length;
+  $('rg_o').innerHTML=`<div class="rg"><div class="rc"><small>Bachhe</small><b>${L.length}</b></div><div class="rc"><small>Hazri ke din</small><b>${worked}</b></div><div class="rc"><small>Average hazri</small><b style="color:var(--neon)">${tN?Math.round(tP*100/tN):0}%</b></div><div class="rc"><small>Kul absent</small><b style="color:var(--red)">${tA}</b></div></div><p><button class="g" id="rg_pr">🖨️ Print / PDF</button> <small class="mut">Din (1, 2, 3...) par tap karke us din ke absent bachhe dekhein</small></p>${L.length?`<div class="regw"><table class="reg">${head}${body}${foot}</table></div><p class="mut"><small><span class="regk rP">P</span> Present · <span class="regk rA">A</span> Absent · <span class="regk rL">L</span> Leave · <span class="regk rS">·</span> Sunday · <span class="regk rH">H</span> Coaching band</small></p>`:'<p class="mut">Is chunav me koi bachha nahi hai.</p>'}`;
+  const tb=$('rg_o').querySelector('table');
+  $('rg_o').onclick=e=>{const th=e.target.closest('[data-d]');if(!th)return;const k=th.dataset.d,ab=dayAb[k]||[];
+   let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
+   pv.innerHTML=`<div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px"><button id="pv_c">Band karein</button></div><div style="max-width:520px;margin:0 auto;padding:16px;font:16px/1.6 sans-serif"><h3 style="margin:0">${fmt(k)}</h3>${HD[k]?`<p>🏖️ Coaching band${HD[k].reason?' · '+esc(HD[k].reason):''}</p>`:''}<p>✅ ${dayP[k]||0} Present · ❌ ${ab.length} Absent</p>${ab.length?`<ol style="padding-left:20px">${ab.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>`:'<p>Koi absent nahi 🎉</p>'}</div>`;
+   pv.hidden=false;$('pv_c').onclick=()=>{pv.hidden=true}};
+  if(tb)$('rg_pr').onclick=()=>{let pv=$('pv');if(!pv){pv=document.createElement('div');pv.id='pv';document.body.appendChild(pv)}
+   pv.innerHTML=`<style>@page{size:landscape;margin:8mm}.regp{border-collapse:collapse;font:11px sans-serif;width:100%}.regp th,.regp td{border:1px solid #999;padding:2px 3px;text-align:center}.regp th.rn{text-align:left;white-space:nowrap}.regp .rA{background:#fecaca;color:#991b1b;font-weight:700}.regp .rP{color:#166534}.regp .rL{background:#fde68a}.regp .rS,.regp .rhol,.regp .rH{background:#e5e7eb}.regp .rsun{color:#b91c1c}</style><div class="noprint" style="position:sticky;top:0;background:#eee;padding:8px;display:flex;gap:8px"><button id="pv_p">🖨️ Print / PDF</button><button id="pv_c">Band karein</button></div><div style="padding:10px"><h3 style="margin:0;text-align:center">${esc(v('school_name'))} - Attendance Register</h3><p style="text-align:center;margin:2px 0 8px"><b>${mn} ${y}</b></p>${tb.outerHTML.replace('class="reg"','class="regp"')}</div>`;
+   pv.hidden=false;$('pv_p').onclick=()=>window.print();$('pv_c').onclick=()=>{pv.hidden=true}};
+ };
+ ['rg_b','rg_c'].forEach(i=>$(i).onchange=draw);$('rg_q').oninput=draw;draw();
 }
 
 /* ---------- Attendance History ---------- */
@@ -2668,6 +2715,13 @@ Kisi bachhe par tap karke uska din-wise record dekhein. 75% se kam laal dikhta h
 Is chunav me koi record nahi hai|इस चुनाव में कोई रिकॉर्ड नहीं है|No records in this selection
 Absent: {}|अनुपस्थित: {}|Absent: {}
 Dikhayein|दिखाएँ|Show
+Monthly Register|मासिक रजिस्टर|Monthly Register
+Din (1, 2, 3...) par tap karke us din ke absent bachhe dekhein|दिन (1, 2, 3...) पर टैप करके उस दिन के अनुपस्थित बच्चे देखें|Tap a day (1, 2, 3...) to see the students absent that day
+Bachhe|बच्चे|Students
+Bachha|बच्चा|Student
+Is chunav me koi bachha nahi hai|इस चुनाव में कोई बच्चा नहीं है|No students in this selection
+Coaching band|कोचिंग बंद|Coaching closed
+Koi absent nahi 🎉|कोई अनुपस्थित नहीं 🎉|Nobody absent 🎉
 `;
 const I18=(()=>{
  const ex=new Map(),core=new Map(),tp=[],cr=x=>x.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}]+$/u,'');
